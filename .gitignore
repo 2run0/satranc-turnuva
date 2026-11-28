@@ -1,0 +1,8 @@
+.idea/
+*.iml
+.vscode/
+target/
+build/
+application-local.properties
+.env
+node_modules/
