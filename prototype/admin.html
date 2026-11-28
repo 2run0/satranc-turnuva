@@ -1,0 +1,379 @@
+<!DOCTYPE html><html lang="tr" class="dark"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yönetici Paneli — Satranç Turnuva Merkezi</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#161512',
+        'header-surface': '#1B1A17',
+        'elevated-surface': '#21201D',
+        'strip-surface': '#262420',
+        'row-tint': '#292722',
+        'border-hairline': '#2E2D29',
+        'border-strip': '#38352F',
+        'text-primary': '#ECEAE4',
+        'text-secondary': '#9B978E',
+        'gold-accent': '#C8A252',
+        'olive-live': '#7FA650',
+        'amber-pending': '#D49B42',
+        'light-primary': '#7A5C1E',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#ECEAE4',
+        'light-on-surface': '#161512',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#4A473F',
+        'light-outline': '#9B978E',
+        'light-outline-variant': '#D6D3CB',
+        'dark-primary': '#C8A252',
+        'dark-on-primary': '#161512',
+        'dark-surface': '#161512',
+        'dark-on-surface': '#ECEAE4',
+        'dark-surface-container': '#21201D',
+        'dark-on-surface-variant': '#9B978E',
+        'dark-outline': '#38352F',
+        'dark-outline-variant': '#2E2D29',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <style>
+        .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+        .chessboard-watermark {
+          background-image: conic-gradient(
+            rgba(236, 234, 228, 0.035) 90deg,
+            transparent 90deg 180deg,
+            rgba(236, 234, 228, 0.035) 180deg 270deg,
+            transparent 270deg
+          );
+          background-size: 160px 160px;
+          background-position: top center;
+          -webkit-mask-image: radial-gradient(ellipse 115% 75% at 50% 0%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0) 85%);
+          mask-image: radial-gradient(ellipse 115% 75% at 50% 0%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0) 85%);
+        }
+    </style>
+</head>
+<body class="bg-canvas text-text-primary font-body antialiased">
+
+<div class="relative min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Subtle Architectural Chessboard Watermark (Outer Canvas Only) -->
+    <div aria-hidden="true" class="chessboard-watermark pointer-events-none absolute inset-0 z-0"></div>
+
+    <!-- Slim Fixed Left Sidebar (#1B1A17, 1px right border) -->
+    <aside class="relative z-20 w-60 shrink-0 min-h-[1024px] bg-header-surface border-r border-border-hairline flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div>
+            <!-- Top Brand -->
+            <div class="px-lg py-lg border-b border-border-hairline flex items-center gap-sm">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="text-text-primary shrink-0" aria-hidden="true">
+                    <path d="M19 20H5v-1.5c0-.8.6-1.5 1.4-1.5h11.2c.8 0 1.4.7 1.4 1.5V20Z"></path>
+                    <path d="M8 17c.5-2.5 1.5-4.5 3-6-1.5.5-3.2.5-4.5-.5-.6-.5-.7-1.4-.2-2l2.2-2.7c.4-.5.5-1.2.3-1.8L8.5 3l3 .8c2.8.7 5.2 2.8 6 5.6.7 2.4.3 5.2-.5 7.6"></path>
+                    <circle cx="11.5" cy="7.5" r="0.6" fill="currentColor" stroke="none"></circle>
+                </svg>
+                <span class="font-headline text-headline-md text-text-primary tracking-tight" data-design-text-token="headline-md">Satranç Turnuva</span>
+            </div>
+
+            <!-- Navigation Items -->
+            <nav aria-label="Yönetici menüsü" class="py-md flex flex-col gap-xs">
+                <a href="#" aria-current="page" class="px-lg py-sm bg-row-tint text-text-primary font-label text-label-lg transition-colors duration-state-change ease-state-change" style="border-left: 3px solid #C8A252;" data-design-text-token="label-lg">Genel Bakış</a>
+                <a href="#" class="px-lg py-sm text-text-secondary hover:text-text-primary hover:bg-row-tint font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Turnuvalar</a>
+                <a href="#" class="px-lg py-sm text-text-secondary hover:text-text-primary hover:bg-row-tint font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Salon &amp; Masalar</a>
+                <a href="#" class="px-lg py-sm text-text-secondary hover:text-text-primary hover:bg-row-tint font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Oyuncular &amp; Roller</a>
+                <a href="../hakem-paneli/HakemPaneli.html" class="px-lg py-sm text-text-secondary hover:text-text-primary hover:bg-row-tint font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Hakem Paneli</a>
+            </nav>
+        </div>
+
+        <!-- Bottom Admin Info -->
+        <div class="px-lg py-md border-t border-border-hairline">
+            <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Admin: Turan M.</span>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="relative z-10 flex-1 min-w-0 px-xl py-xl flex flex-col gap-xl">
+
+        <!-- Header Row -->
+        <header class="flex flex-wrap items-center justify-between gap-lg">
+            <h1 class="font-headline text-headline-lg text-text-primary" data-design-text-token="headline-lg">Turnuva Yönetimi</h1>
+
+            <div class="flex items-center gap-md">
+                <button type="button" class="px-lg py-sm rounded border border-border-strip bg-elevated-surface text-text-primary font-label text-label-lg hover:bg-row-tint transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
+                    <span data-design-text-token="label-lg">Sonraki Turu Başlat</span>
+                </button>
+                <button type="button" class="px-lg py-sm rounded bg-dark-primary text-dark-on-primary font-title text-title-md hover:opacity-90 transition-opacity duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
+                    <span data-design-text-token="title-md">+ Yeni Turnuva</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- KPI Strip (4 Clean Flat Metric Boxes) -->
+        <section aria-label="Turnuva özet metrikleri">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+
+                <!-- KPI 1 -->
+                <div class="h-full bg-elevated-surface border border-border-hairline rounded p-lg flex flex-col justify-between gap-xs">
+                    <span class="font-label text-label-sm uppercase tracking-wider text-text-secondary" data-design-text-token="label-sm">AKTİF TURNUVA</span>
+                    <span class="font-headline text-headline-lg text-text-primary tabular-nums" data-design-text-token="headline-lg">1</span>
+                    <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">İsviçre · 5 Tur</span>
+                </div>
+
+                <!-- KPI 2 -->
+                <div class="h-full bg-elevated-surface border border-border-hairline rounded p-lg flex flex-col justify-between gap-xs">
+                    <span class="font-label text-label-sm uppercase tracking-wider text-text-secondary" data-design-text-token="label-sm">KATILIMCILAR</span>
+                    <span class="font-headline text-headline-lg text-text-primary tabular-nums" data-design-text-token="headline-lg">32</span>
+                    <span class="font-body text-body-sm text-text-secondary tabular-nums" data-design-text-token="body-sm">31 Aktif · 1 Çekildi</span>
+                </div>
+
+                <!-- KPI 3 -->
+                <div class="h-full bg-elevated-surface border border-border-hairline rounded p-lg flex flex-col justify-between gap-xs">
+                    <span class="font-label text-label-sm uppercase tracking-wider text-text-secondary" data-design-text-token="label-sm">MÜSAİT MASA</span>
+                    <span class="font-headline text-headline-lg text-text-primary tabular-nums" data-design-text-token="headline-lg">4 / 20</span>
+                    <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">2 Salon Bölgesi</span>
+                </div>
+
+                <!-- KPI 4 -->
+                <div class="h-full bg-elevated-surface border border-border-hairline rounded p-lg flex flex-col justify-between gap-xs">
+                    <span class="font-label text-label-sm uppercase tracking-wider text-text-secondary" data-design-text-token="label-sm">ONAY BEKLEYEN</span>
+                    <span class="font-headline text-headline-lg text-amber-pending tabular-nums" data-design-text-token="headline-lg">3</span>
+                    <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Hakem onayı bekliyor</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Two-Column Main Workspace (65% / 35% Split -> 8 / 4 cols) -->
+        <section aria-label="Turnuva ve salon yönetimi" class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+
+            <!-- Left Card: Aktif Turnuva & Tur Kontrolü -->
+            <div class="lg:col-span-8 h-full bg-elevated-surface border border-border-hairline rounded p-lg flex flex-col gap-lg">
+                <div class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-border-hairline">
+                    <div>
+                        <span class="font-label text-label-sm uppercase tracking-wider text-text-secondary block mb-xs" data-design-text-token="label-sm">AKTİF TURNUVA &amp; TUR KONTROLÜ</span>
+                        <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Güz Dönemi Satranç Turnuvası</h2>
+                    </div>
+                    <span class="px-sm py-xs rounded border border-border-strip bg-header-surface font-label text-label-sm uppercase tracking-wider text-text-secondary" data-design-text-token="label-sm">İSVİÇRE</span>
+                </div>
+
+                <!-- Crisp Horizontal Round Stepper -->
+                <div class="grid grid-cols-5 gap-sm" role="list" aria-label="Tur ilerleyişi">
+                    <div role="listitem" class="px-md py-sm rounded border border-border-hairline bg-header-surface flex items-center justify-between gap-xs">
+                        <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">Tur 1</span>
+                        <span class="font-label text-label-sm text-olive-live" data-design-text-token="label-sm">✓</span>
+                    </div>
+                    <div role="listitem" class="px-md py-sm rounded border border-border-hairline bg-header-surface flex items-center justify-between gap-xs">
+                        <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">Tur 2</span>
+                        <span class="font-label text-label-sm text-olive-live" data-design-text-token="label-sm">✓</span>
+                    </div>
+                    <div role="listitem" class="px-md py-sm rounded border border-gold-accent bg-row-tint flex items-center justify-between gap-xs">
+                        <span class="font-mono text-mono-sm text-gold-accent tabular-nums" data-design-text-token="mono-sm">Tur 3</span>
+                        <span class="font-label text-label-sm text-gold-accent" data-design-text-token="label-sm">Aktif</span>
+                    </div>
+                    <div role="listitem" class="px-md py-sm rounded border border-border-hairline bg-canvas flex items-center justify-between gap-xs">
+                        <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">Tur 4</span>
+                    </div>
+                    <div role="listitem" class="px-md py-sm rounded border border-border-hairline bg-canvas flex items-center justify-between gap-xs">
+                        <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">Tur 5</span>
+                    </div>
+                </div>
+
+                <!-- Dense Tournaments Table -->
+                <div class="border border-border-hairline rounded overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-header-surface border-b border-border-hairline">
+                        <tr>
+                            <th scope="col" class="py-sm px-md font-label text-label-sm uppercase tracking-wider text-text-secondary">
+                                <span data-design-text-token="label-sm">TURNUVA ADI</span>
+                            </th>
+                            <th scope="col" class="py-sm px-md font-label text-label-sm uppercase tracking-wider text-text-secondary">
+                                <span data-design-text-token="label-sm">TİP</span>
+                            </th>
+                            <th scope="col" class="py-sm px-md font-label text-label-sm uppercase tracking-wider text-text-secondary">
+                                <span data-design-text-token="label-sm">TUR</span>
+                            </th>
+                            <th scope="col" class="py-sm px-md font-label text-label-sm uppercase tracking-wider text-text-secondary">
+                                <span data-design-text-token="label-sm">DURUM</span>
+                            </th>
+                            <th scope="col" class="py-sm px-md font-label text-label-sm uppercase tracking-wider text-text-secondary text-right">
+                                <span data-design-text-token="label-sm">İŞLEM</span>
+                            </th>
+                        </tr>
+                        </thead>
+                        <tbody class="divide-y divide-border-hairline">
+                        <tr class="bg-row-tint">
+                            <td class="py-md px-md">
+                                <span class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Güz Dönemi Satranç Turnuvası</span>
+                            </td>
+                            <td class="py-md px-md">
+                                <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">İsviçre</span>
+                            </td>
+                            <td class="py-md px-md">
+                                <span class="font-mono text-mono-sm text-text-primary tabular-nums" data-design-text-token="mono-sm">3 / 5</span>
+                            </td>
+                            <td class="py-md px-md">
+                                <span class="font-label text-label-md text-olive-live" data-design-text-token="label-md">Oynanıyor</span>
+                            </td>
+                            <td class="py-md px-md text-right">
+                                <a href="#" class="font-label text-label-md text-gold-accent hover:underline" data-design-text-token="label-md">Yönet</a>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-row-tint transition-colors duration-state-change ease-state-change">
+                            <td class="py-md px-md">
+                                <span class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Hızlı Satranç Açık</span>
+                            </td>
+                            <td class="py-md px-md">
+                                <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">İsviçre</span>
+                            </td>
+                            <td class="py-md px-md">
+                                <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">5 / 5</span>
+                            </td>
+                            <td class="py-md px-md">
+                                <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Tamamlandı</span>
+                            </td>
+                            <td class="py-md px-md text-right">
+                                <a href="#" class="font-body text-body-sm text-text-secondary hover:text-text-primary" data-design-text-token="body-sm">Görüntüle</a>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-row-tint transition-colors duration-state-change ease-state-change">
+                            <td class="py-md px-md">
+                                <span class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Kış Kupası Eleme</span>
+                            </td>
+                            <td class="py-md px-md">
+                                <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Eleme</span>
+                            </td>
+                            <td class="py-md px-md">
+                                <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">0 / 4</span>
+                            </td>
+                            <td class="py-md px-md">
+                                <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Taslak</span>
+                            </td>
+                            <td class="py-md px-md text-right">
+                                <a href="#" class="font-body text-body-sm text-text-secondary hover:text-text-primary" data-design-text-token="body-sm">Düzenle</a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Right Card: Salon Bölgeleri & Masalar -->
+            <div class="lg:col-span-4 h-full bg-elevated-surface border border-border-hairline rounded p-lg flex flex-col gap-lg">
+                <div class="flex items-center justify-between gap-sm pb-md border-b border-border-hairline">
+                    <h2 class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Salon Bölgeleri &amp; Masalar</h2>
+                    <a href="#" class="font-body text-body-sm text-gold-accent hover:underline shrink-0" data-design-text-token="body-sm">+ Bölge / Masa Ekle</a>
+                </div>
+
+                <!-- A Bölgesi (10 Masa: 1-8 Dolu, 9-10 Müsait) -->
+                <div class="flex flex-col gap-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-title text-title-md text-text-primary" data-design-text-token="title-md">A Bölgesi (10 Masa)</span>
+                        <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">8/10 Dolu</span>
+                    </div>
+                    <div class="grid grid-cols-5 gap-xs">
+                        <span class="py-xs text-center rounded border border-gold-accent bg-row-tint font-mono text-mono-sm text-gold-accent tabular-nums" data-design-text-token="mono-sm">1</span>
+                        <span class="py-xs text-center rounded border border-gold-accent bg-row-tint font-mono text-mono-sm text-gold-accent tabular-nums" data-design-text-token="mono-sm">2</span>
+                        <span class="py-xs text-center rounded border border-gold-accent bg-row-tint font-mono text-mono-sm text-gold-accent tabular-nums" data-design-text-token="mono-sm">3</span>
+                        <span class="py-xs text-center rounded border border-gold-accent bg-row-tint font-mono text-mono-sm text-gold-accent tabular-nums" data-design-text-token="mono-sm">4</span>
+                        <span class="py-xs text-center rounded border border-gold-accent bg-row-tint font-mono text-mono-sm text-gold-accent tabular-nums" data-design-text-token="mono-sm">5</span>
+                        <span class="py-xs text-center rounded border border-gold-accent bg-row-tint font-mono text-mono-sm text-gold-accent tabular-nums" data-design-text-token="mono-sm">6</span>
+                        <span class="py-xs text-center rounded border border-gold-accent bg-row-tint font-mono text-mono-sm text-gold-accent tabular-nums" data-design-text-token="mono-sm">7</span>
+                        <span class="py-xs text-center rounded border border-gold-accent bg-row-tint font-mono text-mono-sm text-gold-accent tabular-nums" data-design-text-token="mono-sm">8</span>
+                        <span class="py-xs text-center rounded border border-border-hairline bg-header-surface font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">9</span>
+                        <span class="py-xs text-center rounded border border-border-hairline bg-header-surface font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">10</span>
+                    </div>
+                </div>
+
+                <!-- B Bölgesi (10 Masa: 1-8 Dolu, 9-10 Müsait) -->
+                <div class="flex flex-col gap-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-title text-title-md text-text-primary" data-design-text-token="title-md">B Bölgesi (10 Masa)</span>
+                        <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">8/10 Dolu</span>
+                    </div>
+                    <div class="grid grid-cols-5 gap-xs">
+                        <span class="py-xs text-center rounded border border-gold-accent bg-row-tint font-mono text-mono-sm text-gold-accent tabular-nums" data-design-text-token="mono-sm">1</span>
+                        <span class="py-xs text-center rounded border border-gold-accent bg-row-tint font-mono text-mono-sm text-gold-accent tabular-nums" data-design-text-token="mono-sm">2</span>
+                        <span class="py-xs text-center rounded border border-gold-accent bg-row-tint font-mono text-mono-sm text-gold-accent tabular-nums" data-design-text-token="mono-sm">3</span>
+                        <span class="py-xs text-center rounded border border-gold-accent bg-row-tint font-mono text-mono-sm text-gold-accent tabular-nums" data-design-text-token="mono-sm">4</span>
+                        <span class="py-xs text-center rounded border border-gold-accent bg-row-tint font-mono text-mono-sm text-gold-accent tabular-nums" data-design-text-token="mono-sm">5</span>
+                        <span class="py-xs text-center rounded border border-gold-accent bg-row-tint font-mono text-mono-sm text-gold-accent tabular-nums" data-design-text-token="mono-sm">6</span>
+                        <span class="py-xs text-center rounded border border-gold-accent bg-row-tint font-mono text-mono-sm text-gold-accent tabular-nums" data-design-text-token="mono-sm">7</span>
+                        <span class="py-xs text-center rounded border border-gold-accent bg-row-tint font-mono text-mono-sm text-gold-accent tabular-nums" data-design-text-token="mono-sm">8</span>
+                        <span class="py-xs text-center rounded border border-border-hairline bg-header-surface font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">9</span>
+                        <span class="py-xs text-center rounded border border-border-hairline bg-header-surface font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">10</span>
+                    </div>
+                </div>
+
+                <!-- Legend -->
+                <div class="pt-md border-t border-border-hairline flex items-center gap-lg mt-auto">
+                    <div class="flex items-center gap-xs">
+                        <span class="inline-block w-2.5 h-2.5 rounded-sm border border-gold-accent bg-row-tint"></span>
+                        <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Dolu (16)</span>
+                    </div>
+                    <div class="flex items-center gap-xs">
+                        <span class="inline-block w-2.5 h-2.5 rounded-sm border border-border-hairline bg-header-surface"></span>
+                        <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Müsait (4)</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+
+
+</body></html>

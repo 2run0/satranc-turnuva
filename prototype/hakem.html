@@ -1,0 +1,441 @@
+<!DOCTYPE html><html lang="tr" class="dark"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakem Paneli — Satranç Turnuva Merkezi</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#161512',
+        'header-surface': '#1B1A17',
+        'elevated-surface': '#21201D',
+        'strip-surface': '#262420',
+        'row-tint': '#292722',
+        'border-hairline': '#2E2D29',
+        'border-strip': '#38352F',
+        'text-primary': '#ECEAE4',
+        'text-secondary': '#9B978E',
+        'gold-accent': '#C8A252',
+        'olive-live': '#7FA650',
+        'amber-pending': '#D49B42',
+        'light-primary': '#7A5C1E',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#ECEAE4',
+        'light-on-surface': '#161512',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#4A473F',
+        'light-outline': '#9B978E',
+        'light-outline-variant': '#D6D3CB',
+        'dark-primary': '#C8A252',
+        'dark-on-primary': '#161512',
+        'dark-surface': '#161512',
+        'dark-on-surface': '#ECEAE4',
+        'dark-surface-container': '#21201D',
+        'dark-on-surface-variant': '#9B978E',
+        'dark-outline': '#38352F',
+        'dark-outline-variant': '#2E2D29',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <style>
+        .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+        .chessboard-watermark {
+          background-image: conic-gradient(
+            rgba(236, 234, 228, 0.035) 90deg,
+            transparent 90deg 180deg,
+            rgba(236, 234, 228, 0.035) 180deg 270deg,
+            transparent 270deg
+          );
+          background-size: 160px 160px;
+          background-position: top center;
+          -webkit-mask-image: radial-gradient(ellipse 115% 75% at 50% 0%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0) 85%);
+          mask-image: radial-gradient(ellipse 115% 75% at 50% 0%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0) 85%);
+        }
+    </style>
+</head>
+<body class="bg-canvas text-text-primary font-body antialiased">
+
+<div class="relative min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Subtle Architectural Chessboard Watermark (Outer Canvas Only) -->
+    <div aria-hidden="true" class="chessboard-watermark pointer-events-none absolute inset-0 z-0"></div>
+
+    <!-- Top Navigation Bar (Flat #1B1A17, 1px #2E2D29 bottom border) -->
+    <header class="sticky top-0 z-20 bg-header-surface border-b border-border-hairline">
+        <div class="max-w-6xl mx-auto px-xl py-md flex items-center justify-between gap-lg">
+
+            <!-- Left: Minimal Chess Knight + "Hakem Paneli" + Tournament Context + Live Olive Text -->
+            <div class="flex flex-wrap items-center gap-md">
+                <div class="flex items-center gap-sm shrink-0">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="text-text-primary shrink-0" aria-hidden="true">
+                        <path d="M19 20H5v-1.5c0-.8.6-1.5 1.4-1.5h11.2c.8 0 1.4.7 1.4 1.5V20Z"></path>
+                        <path d="M8 17c.5-2.5 1.5-4.5 3-6-1.5.5-3.2.5-4.5-.5-.6-.5-.7-1.4-.2-2l2.2-2.7c.4-.5.5-1.2.3-1.8L8.5 3l3 .8c2.8.7 5.2 2.8 6 5.6.7 2.4.3 5.2-.5 7.6"></path>
+                        <circle cx="11.5" cy="7.5" r="0.6" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                    <span class="font-headline text-headline-md text-text-primary tracking-tight" data-design-text-token="headline-md">Hakem Paneli</span>
+                </div>
+
+                <span class="text-border-strip" aria-hidden="true">·</span>
+
+                <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Güz Dönemi Turnuvası · Tur 3</span>
+
+                <span class="font-label text-label-sm uppercase tracking-wider text-olive-live shrink-0" data-design-text-token="label-sm">OYNANIYOR</span>
+            </div>
+
+            <!-- Right: Plain Text Referee Name + Subtle Borderless Link -->
+            <div class="flex items-center gap-lg shrink-0">
+                <span class="font-body text-body-md text-text-primary" data-design-text-token="body-md">Hakem: Mert Y.</span>
+                <a href="../satranc-turnuva-merkezi-dark/SatrancTurnuvaMerkeziDark.html" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent rounded" data-design-text-token="body-sm">Ana Ekrana Dön</a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-xl py-xl flex flex-col gap-xl">
+
+        <!-- Compact Filter Bar (Single Row) -->
+        <section aria-label="Maç filtreleri">
+            <div class="flex flex-wrap items-center justify-between gap-lg border-b border-border-hairline pb-0">
+
+                <!-- Left: Underline Filter Tabs with Counts -->
+                <div role="tablist" aria-label="Maç durum filtreleri" class="flex items-center gap-xl">
+                    <button role="tab" type="button" data-filter="pending" aria-selected="true" tabindex="0" class="filter-tab relative pb-md pt-xs font-label text-label-lg text-text-primary border-b-2 border-gold-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
+                        <span data-design-text-token="label-lg" class="tabular-nums">Onay Bekleyen (3)</span>
+                    </button>
+                    <button role="tab" type="button" data-filter="live" aria-selected="false" tabindex="-1" class="filter-tab relative pb-md pt-xs font-label text-label-lg text-text-secondary hover:text-text-primary border-b-2 border-transparent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
+                        <span data-design-text-token="label-lg" class="tabular-nums">Oynanıyor (4)</span>
+                    </button>
+                    <button role="tab" type="button" data-filter="confirmed" aria-selected="false" tabindex="-1" class="filter-tab relative pb-md pt-xs font-label text-label-lg text-text-secondary hover:text-text-primary border-b-2 border-transparent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
+                        <span data-design-text-token="label-lg" class="tabular-nums">Onaylanan (6)</span>
+                    </button>
+                </div>
+
+                <!-- Right: Hall Zone Dropdown + Search Input -->
+                <div class="flex items-center gap-md mb-sm">
+                    <div class="relative">
+                        <select id="zone-filter" aria-label="Salon bölgesi seç" class="appearance-none pl-md pr-2xl py-xs rounded border border-border-hairline bg-elevated-surface text-text-primary font-body text-body-sm focus:outline-none focus:border-gold-accent focus:ring-0 transition-colors duration-state-change ease-state-change cursor-pointer">
+                            <option value="all">Tüm Bölgeler</option>
+                            <option value="a">A Bölgesi</option>
+                            <option value="b">B Bölgesi</option>
+                        </select>
+                        <span class="material-symbols-outlined text-title-md text-text-secondary absolute right-sm top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">expand_more</span>
+                    </div>
+
+                    <form role="search" onsubmit="return false;" class="relative flex items-center w-56">
+                        <span class="material-symbols-outlined text-title-md text-text-secondary absolute left-sm pointer-events-none" aria-hidden="true">search</span>
+                        <input id="referee-search" type="search" aria-label="Masa veya oyuncu ara" placeholder="Masa veya oyuncu..." class="w-full pl-2xl pr-md py-xs rounded border border-border-hairline bg-elevated-surface text-text-primary placeholder:text-text-secondary font-body text-body-sm focus:outline-none focus:border-gold-accent focus:ring-0 transition-colors duration-state-change ease-state-change">
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Main Content: 2-Column Grid of Solid Opaque Match Cards -->
+        <section aria-label="Maç onay kartları">
+            <div id="match-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch">
+
+                <!-- Card 1: A-3 (Onay Bekliyor, "0 – 1" pre-selected, active "Sonucu Onayla") -->
+                <article class="match-card h-full bg-elevated-surface border border-border-hairline rounded p-lg flex flex-col justify-between gap-lg" data-status="pending" data-zone="a" data-search="a-3 a bölgesi burak şahin selin çelik">
+                    <!-- Card Header -->
+                    <div class="flex items-center justify-between gap-md pb-md border-b border-border-hairline">
+                        <span class="font-mono text-mono-md text-text-primary tabular-nums" data-design-text-token="mono-md">A-3 · A Bölgesi</span>
+                        <span class="inline-block px-sm py-xs rounded border border-amber-pending text-amber-pending font-label text-label-sm" data-design-text-token="label-sm">Onay Bekliyor</span>
+                    </div>
+
+                    <!-- Players Block -->
+                    <div class="flex flex-col gap-sm">
+                        <div class="flex items-center justify-between gap-md">
+                            <div class="flex items-center gap-sm">
+                                <span class="inline-block w-2.5 h-2.5 rounded-sm bg-text-primary shrink-0" aria-label="Beyaz taş"></span>
+                                <span class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Burak Şahin</span>
+                            </div>
+                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">1710</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-md">
+                            <div class="flex items-center gap-sm">
+                                <span class="inline-block w-2.5 h-2.5 rounded-sm bg-canvas border border-text-secondary shrink-0" aria-label="Siyah taş"></span>
+                                <span class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Selin Çelik</span>
+                            </div>
+                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">1725</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Footer -->
+                    <div class="flex items-center justify-between gap-md pt-md border-t border-border-hairline">
+                        <div class="inline-flex items-center rounded border border-border-hairline bg-header-surface overflow-hidden" role="group" aria-label="A-3 skor seçimi">
+                            <button type="button" data-score="1 – 0" class="score-btn px-md py-xs font-mono text-mono-sm text-text-secondary hover:text-text-primary hover:bg-row-tint border-r border-border-hairline transition-colors duration-state-change ease-state-change tabular-nums">
+                                <span data-design-text-token="mono-sm">1 – 0</span>
+                            </button>
+                            <button type="button" data-score="½ – ½" class="score-btn px-md py-xs font-mono text-mono-sm text-text-secondary hover:text-text-primary hover:bg-row-tint border-r border-border-hairline transition-colors duration-state-change ease-state-change tabular-nums">
+                                <span data-design-text-token="mono-sm">½ – ½</span>
+                            </button>
+                            <button type="button" data-score="0 – 1" aria-pressed="true" class="score-btn px-md py-xs font-mono text-mono-sm text-gold-accent bg-row-tint border border-gold-accent transition-colors duration-state-change ease-state-change tabular-nums">
+                                <span data-design-text-token="mono-sm">0 – 1</span>
+                            </button>
+                        </div>
+
+                        <button type="button" class="approve-btn px-lg py-xs rounded bg-dark-primary text-dark-on-primary font-title text-title-md hover:opacity-90 transition-opacity duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
+                            <span data-design-text-token="title-md">Sonucu Onayla</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Card 2: A-4 (Oynanıyor, Turan M. 1640 vs Ahmet K. 1695, no score selected, disabled approve) -->
+                <article class="match-card h-full bg-elevated-surface border border-border-hairline rounded p-lg flex flex-col justify-between gap-lg" data-status="live" data-zone="a" data-search="a-4 a bölgesi turan m. ahmet k.">
+                    <!-- Card Header -->
+                    <div class="flex items-center justify-between gap-md pb-md border-b border-border-hairline">
+                        <span class="font-mono text-mono-md text-text-primary tabular-nums" data-design-text-token="mono-md">A-4 · A Bölgesi</span>
+                        <span class="font-label text-label-md text-olive-live" data-design-text-token="label-md">Oynanıyor</span>
+                    </div>
+
+                    <!-- Players Block -->
+                    <div class="flex flex-col gap-sm">
+                        <div class="flex items-center justify-between gap-md">
+                            <div class="flex items-center gap-sm">
+                                <span class="inline-block w-2.5 h-2.5 rounded-sm bg-text-primary shrink-0" aria-label="Beyaz taş"></span>
+                                <span class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Turan M.</span>
+                            </div>
+                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">1640</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-md">
+                            <div class="flex items-center gap-sm">
+                                <span class="inline-block w-2.5 h-2.5 rounded-sm bg-canvas border border-text-secondary shrink-0" aria-label="Siyah taş"></span>
+                                <span class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Ahmet K.</span>
+                            </div>
+                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">1695</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Footer -->
+                    <div class="flex items-center justify-between gap-md pt-md border-t border-border-hairline">
+                        <div class="inline-flex items-center rounded border border-border-hairline bg-header-surface overflow-hidden" role="group" aria-label="A-4 skor seçimi">
+                            <button type="button" data-score="1 – 0" class="score-btn px-md py-xs font-mono text-mono-sm text-text-secondary hover:text-text-primary hover:bg-row-tint border-r border-border-hairline transition-colors duration-state-change ease-state-change tabular-nums">
+                                <span data-design-text-token="mono-sm">1 – 0</span>
+                            </button>
+                            <button type="button" data-score="½ – ½" class="score-btn px-md py-xs font-mono text-mono-sm text-text-secondary hover:text-text-primary hover:bg-row-tint border-r border-border-hairline transition-colors duration-state-change ease-state-change tabular-nums">
+                                <span data-design-text-token="mono-sm">½ – ½</span>
+                            </button>
+                            <button type="button" data-score="0 – 1" class="score-btn px-md py-xs font-mono text-mono-sm text-text-secondary hover:text-text-primary hover:bg-row-tint transition-colors duration-state-change ease-state-change tabular-nums">
+                                <span data-design-text-token="mono-sm">0 – 1</span>
+                            </button>
+                        </div>
+
+                        <button type="button" disabled class="approve-btn px-lg py-xs rounded bg-strip-surface border border-border-hairline text-text-secondary font-title text-title-md cursor-not-allowed">
+                            <span data-design-text-token="title-md">Sonucu Onayla</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Card 3: B-2 (Onay Bekliyor, "½ – ½" pre-selected, active "Sonucu Onayla") -->
+                <article class="match-card h-full bg-elevated-surface border border-border-hairline rounded p-lg flex flex-col justify-between gap-lg" data-status="pending" data-zone="b" data-search="b-2 b bölgesi mert koç defne aksoy">
+                    <!-- Card Header -->
+                    <div class="flex items-center justify-between gap-md pb-md border-b border-border-hairline">
+                        <span class="font-mono text-mono-md text-text-primary tabular-nums" data-design-text-token="mono-md">B-2 · B Bölgesi</span>
+                        <span class="inline-block px-sm py-xs rounded border border-amber-pending text-amber-pending font-label text-label-sm" data-design-text-token="label-sm">Onay Bekliyor</span>
+                    </div>
+
+                    <!-- Players Block -->
+                    <div class="flex flex-col gap-sm">
+                        <div class="flex items-center justify-between gap-md">
+                            <div class="flex items-center gap-sm">
+                                <span class="inline-block w-2.5 h-2.5 rounded-sm bg-text-primary shrink-0" aria-label="Beyaz taş"></span>
+                                <span class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Mert Koç</span>
+                            </div>
+                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">1550</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-md">
+                            <div class="flex items-center gap-sm">
+                                <span class="inline-block w-2.5 h-2.5 rounded-sm bg-canvas border border-text-secondary shrink-0" aria-label="Siyah taş"></span>
+                                <span class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Defne Aksoy</span>
+                            </div>
+                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">1530</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Footer -->
+                    <div class="flex items-center justify-between gap-md pt-md border-t border-border-hairline">
+                        <div class="inline-flex items-center rounded border border-border-hairline bg-header-surface overflow-hidden" role="group" aria-label="B-2 skor seçimi">
+                            <button type="button" data-score="1 – 0" class="score-btn px-md py-xs font-mono text-mono-sm text-text-secondary hover:text-text-primary hover:bg-row-tint border-r border-border-hairline transition-colors duration-state-change ease-state-change tabular-nums">
+                                <span data-design-text-token="mono-sm">1 – 0</span>
+                            </button>
+                            <button type="button" data-score="½ – ½" aria-pressed="true" class="score-btn px-md py-xs font-mono text-mono-sm text-gold-accent bg-row-tint border border-gold-accent transition-colors duration-state-change ease-state-change tabular-nums">
+                                <span data-design-text-token="mono-sm">½ – ½</span>
+                            </button>
+                            <button type="button" data-score="0 – 1" class="score-btn px-md py-xs font-mono text-mono-sm text-text-secondary hover:text-text-primary hover:bg-row-tint transition-colors duration-state-change ease-state-change tabular-nums">
+                                <span data-design-text-token="mono-sm">0 – 1</span>
+                            </button>
+                        </div>
+
+                        <button type="button" class="approve-btn px-lg py-xs rounded bg-dark-primary text-dark-on-primary font-title text-title-md hover:opacity-90 transition-opacity duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
+                            <span data-design-text-token="title-md">Sonucu Onayla</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Card 4: A-1 (Onaylandı, "1 – 0" locked, subtle footer + "Düzenle" link) -->
+                <article class="match-card h-full bg-elevated-surface border border-border-hairline rounded p-lg flex flex-col justify-between gap-lg" data-status="confirmed" data-zone="a" data-search="a-1 a bölgesi emre yılmaz deniz kaya">
+                    <!-- Card Header -->
+                    <div class="flex items-center justify-between gap-md pb-md border-b border-border-hairline">
+                        <span class="font-mono text-mono-md text-text-primary tabular-nums" data-design-text-token="mono-md">A-1 · A Bölgesi</span>
+                        <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Onaylandı</span>
+                    </div>
+
+                    <!-- Players Block -->
+                    <div class="flex flex-col gap-sm">
+                        <div class="flex items-center justify-between gap-md">
+                            <div class="flex items-center gap-sm">
+                                <span class="inline-block w-2.5 h-2.5 rounded-sm bg-text-primary shrink-0" aria-label="Beyaz taş"></span>
+                                <span class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Emre Yılmaz</span>
+                            </div>
+                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">1820</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-md">
+                            <div class="flex items-center gap-sm">
+                                <span class="inline-block w-2.5 h-2.5 rounded-sm bg-canvas border border-text-secondary shrink-0" aria-label="Siyah taş"></span>
+                                <span class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Deniz Kaya</span>
+                            </div>
+                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">1795</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Footer (Locked State) -->
+                    <div class="flex items-center justify-between gap-md pt-md border-t border-border-hairline">
+                        <div class="flex items-center gap-md">
+                            <span class="px-sm py-xs rounded border border-border-hairline bg-header-surface font-mono text-mono-sm text-text-primary tabular-nums" data-design-text-token="mono-sm">1 – 0</span>
+                            <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Onaylandı · Hakem Mert Y.</span>
+                        </div>
+                        <button type="button" class="font-body text-body-sm text-text-secondary hover:text-gold-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent rounded" data-design-text-token="body-sm">Düzenle</button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script>
+    (function () {
+      // Score segmented button selection
+      var cards = document.querySelectorAll('.match-card');
+      cards.forEach(function (card) {
+        var scoreBtns = card.querySelectorAll('.score-btn');
+        var approveBtn = card.querySelector('.approve-btn');
+
+        scoreBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            scoreBtns.forEach(function (b) {
+              b.removeAttribute('aria-pressed');
+              b.classList.remove('text-gold-accent', 'bg-row-tint', 'border', 'border-gold-accent');
+              b.classList.add('text-text-secondary');
+            });
+
+            btn.setAttribute('aria-pressed', 'true');
+            btn.classList.remove('text-text-secondary');
+            btn.classList.add('text-gold-accent', 'bg-row-tint', 'border', 'border-gold-accent');
+
+            if (approveBtn && approveBtn.disabled) {
+              approveBtn.disabled = false;
+              approveBtn.classList.remove('bg-strip-surface', 'border', 'border-border-hairline', 'text-text-secondary', 'opacity-60', 'cursor-not-allowed');
+              approveBtn.classList.add('bg-dark-primary', 'text-dark-on-primary', 'hover:opacity-90');
+            }
+          });
+        });
+      });
+
+      // Filter tabs visual state
+      var filterTabs = document.querySelectorAll('.filter-tab');
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          filterTabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.setAttribute('tabindex', '-1');
+            t.classList.remove('text-text-primary', 'border-gold-accent');
+            t.classList.add('text-text-secondary', 'border-transparent');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.setAttribute('tabindex', '0');
+          tab.classList.remove('text-text-secondary', 'border-transparent');
+          tab.classList.add('text-text-primary', 'border-gold-accent');
+        });
+      });
+
+      // Zone & search filtering
+      var zoneSelect = document.getElementById('zone-filter');
+      var searchInput = document.getElementById('referee-search');
+
+      function applyFilters() {
+        var zone = zoneSelect ? zoneSelect.value : 'all';
+        var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+        cards.forEach(function (card) {
+          var cardZone = card.getAttribute('data-zone') || '';
+          var haystack = (card.getAttribute('data-search') || '').toLowerCase();
+          var zoneOk = zone === 'all' || cardZone === zone;
+          var searchOk = !q || haystack.indexOf(q) !== -1;
+          card.style.display = (zoneOk && searchOk) ? '' : 'none';
+        });
+      }
+
+      if (zoneSelect) zoneSelect.addEventListener('change', applyFilters);
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+    })();
+</script>
+
+
+
+</body></html>
