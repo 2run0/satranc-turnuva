@@ -1,0 +1,410 @@
+<!DOCTYPE html><html lang="tr" class="dark"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eleme Ağacı — Satranç Turnuva Merkezi</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#161512',
+        'header-surface': '#1B1A17',
+        'elevated-surface': '#21201D',
+        'strip-surface': '#262420',
+        'row-tint': '#292722',
+        'border-hairline': '#2E2D29',
+        'border-strip': '#38352F',
+        'text-primary': '#ECEAE4',
+        'text-secondary': '#9B978E',
+        'gold-accent': '#C8A252',
+        'olive-live': '#7FA650',
+        'amber-pending': '#D49B42',
+        'light-primary': '#7A5C1E',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#ECEAE4',
+        'light-on-surface': '#161512',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#4A473F',
+        'light-outline': '#9B978E',
+        'light-outline-variant': '#D6D3CB',
+        'dark-primary': '#C8A252',
+        'dark-on-primary': '#161512',
+        'dark-surface': '#161512',
+        'dark-on-surface': '#ECEAE4',
+        'dark-surface-container': '#21201D',
+        'dark-on-surface-variant': '#9B978E',
+        'dark-outline': '#38352F',
+        'dark-outline-variant': '#2E2D29',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <style>
+        .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+        .chessboard-watermark {
+          background-image: conic-gradient(
+            rgba(236, 234, 228, 0.035) 90deg,
+            transparent 90deg 180deg,
+            rgba(236, 234, 228, 0.035) 180deg 270deg,
+            transparent 270deg
+          );
+          background-size: 160px 160px;
+          background-position: top center;
+          -webkit-mask-image: radial-gradient(ellipse 115% 75% at 50% 0%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0) 85%);
+          mask-image: radial-gradient(ellipse 115% 75% at 50% 0%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0) 85%);
+        }
+    </style>
+</head>
+<body class="bg-canvas text-text-primary font-body antialiased">
+
+<div class="relative min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Subtle Architectural Chessboard Watermark (Outer Canvas Only) -->
+    <div aria-hidden="true" class="chessboard-watermark pointer-events-none absolute inset-0 z-0"></div>
+
+    <!-- Top Navigation Bar (Flat #1B1A17, 1px #2E2D29 bottom border) -->
+    <header class="sticky top-0 z-20 bg-header-surface border-b border-border-hairline">
+        <div class="max-w-6xl mx-auto px-xl py-md flex items-center justify-between gap-lg">
+
+            <!-- Left: Minimal Monochrome Chess Knight Icon + Bold Brand -->
+            <a href="../satranc-turnuva-merkezi-dark/SatrancTurnuvaMerkeziDark.html" class="flex items-center gap-sm shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent rounded">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="text-text-primary shrink-0" aria-hidden="true">
+                    <path d="M19 20H5v-1.5c0-.8.6-1.5 1.4-1.5h11.2c.8 0 1.4.7 1.4 1.5V20Z"></path>
+                    <path d="M8 17c.5-2.5 1.5-4.5 3-6-1.5.5-3.2.5-4.5-.5-.6-.5-.7-1.4-.2-2l2.2-2.7c.4-.5.5-1.2.3-1.8L8.5 3l3 .8c2.8.7 5.2 2.8 6 5.6.7 2.4.3 5.2-.5 7.6"></path>
+                    <circle cx="11.5" cy="7.5" r="0.6" fill="currentColor" stroke="none"></circle>
+                </svg>
+                <span class="font-headline text-headline-md text-text-primary tracking-tight" data-design-text-token="headline-md">Satranç Turnuva</span>
+            </a>
+
+            <!-- Center: Minimal Tournament Dropdown Selector + Olive Live Text -->
+            <div class="relative hidden md:flex items-center">
+                <button id="tournament-dropdown-btn" type="button" aria-haspopup="listbox" aria-expanded="false" class="inline-flex items-center gap-md px-md py-xs rounded border border-transparent hover:border-border-hairline hover:bg-elevated-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
+                    <span id="selected-tournament-label" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Güz Dönemi Turnuvası · İsviçre · Tur 3/5</span>
+                    <span class="font-label text-label-sm uppercase tracking-wider text-olive-live shrink-0" data-design-text-token="label-sm">OYNANIYOR</span>
+                    <span class="material-symbols-outlined text-title-md text-text-secondary" aria-hidden="true">expand_more</span>
+                </button>
+            </div>
+
+            <!-- Right: Plain Text User + Subtle Text Link "Çıkış" -->
+            <div class="flex items-center gap-lg shrink-0">
+                <span class="font-body text-body-md text-text-primary tabular-nums" data-design-text-token="body-md">Turan M. · 1640</span>
+                <a href="#" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent rounded" data-design-text-token="body-sm">Çıkış</a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-xl py-xl flex flex-col gap-xl">
+
+        <!-- Logged-in Player Strip -->
+        <section aria-label="Sıradaki maçın">
+            <div class="bg-strip-surface border border-border-strip rounded px-lg py-md flex flex-wrap items-center justify-between gap-lg" style="border-left: 3px solid #C8A252;">
+                <div class="flex flex-wrap items-center gap-md">
+                    <span class="font-label text-label-sm uppercase tracking-wider text-text-secondary" data-design-text-token="label-sm">SIRADAKİ MAÇIN · TUR 3</span>
+                    <span class="font-title text-title-md text-text-primary" data-design-text-token="title-md">A Bölgesi, Masa 4</span>
+                </div>
+
+                <div class="flex items-center gap-md">
+                    <div class="inline-flex items-center gap-sm">
+                        <span class="inline-block w-2.5 h-2.5 rounded-sm bg-text-primary shrink-0" aria-label="Beyaz taş"></span>
+                        <span class="font-title text-title-md text-text-primary tabular-nums" data-design-text-token="title-md">Sen</span>
+                        <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">(1640)</span>
+                    </div>
+
+                    <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">vs</span>
+
+                    <div class="inline-flex items-center gap-sm">
+                        <span class="inline-block w-2.5 h-2.5 rounded-sm bg-canvas border border-text-secondary shrink-0" aria-label="Siyah taş"></span>
+                        <span class="font-title text-title-md text-text-primary tabular-nums" data-design-text-token="title-md">Ahmet K.</span>
+                        <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">(1695)</span>
+                    </div>
+                </div>
+
+                <span class="font-label text-label-sm uppercase tracking-wider text-olive-live shrink-0" data-design-text-token="label-sm">OYNANIYOR</span>
+            </div>
+        </section>
+
+        <!-- Tabs & Knockout Bracket -->
+        <section aria-label="Eleme ağacı" class="flex flex-col gap-lg">
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+                <!-- Single Compact Toolbar Row -->
+                <div class="flex flex-wrap items-center justify-between gap-lg border-b border-border-hairline pb-0">
+                    <div role="tablist" aria-label="Turnuva görünümleri" class="flex items-center gap-xl">
+                        <a role="tab" href="../satranc-turnuva-merkezi-dark/SatrancTurnuvaMerkeziDark.html" aria-selected="false" class="relative pb-md pt-xs font-label text-label-lg text-text-secondary hover:text-text-primary border-b-2 border-transparent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
+                            <span data-design-text-token="label-lg">Canlı Eşleştirmeler</span>
+                        </a>
+                        <a role="tab" href="../puan-tablosu/PuanTablosu.html" aria-selected="false" class="relative pb-md pt-xs font-label text-label-lg text-text-secondary hover:text-text-primary border-b-2 border-transparent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
+                            <span data-design-text-token="label-lg">Puan Tablosu</span>
+                        </a>
+                        <a role="tab" href="#" aria-selected="true" class="relative pb-md pt-xs font-label text-label-lg text-text-primary border-b-2 border-gold-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
+                            <span data-design-text-token="label-lg">Eleme Ağacı</span>
+                        </a>
+                    </div>
+
+                    <span class="font-body text-body-sm text-text-secondary mb-sm" data-design-text-token="body-sm">İlk 8 Oyuncu · Tekli Eleme</span>
+                </div>
+
+                <!-- 3-Column Knockout Bracket Grid -->
+                <div class="pt-xl grid grid-cols-1 lg:grid-cols-3 gap-xl items-stretch">
+
+                    <!-- Column 1: Çeyrek Final (4 Matches) -->
+                    <div class="flex flex-col gap-md">
+                        <div class="pb-xs border-b border-border-hairline flex items-center justify-between">
+                            <span class="font-label text-label-sm uppercase tracking-wider text-text-secondary" data-design-text-token="label-sm">ÇEYREK FİNAL</span>
+                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">4 Maç</span>
+                        </div>
+
+                        <div class="flex flex-col gap-md">
+                            <!-- QF 1 -->
+                            <div class="bg-elevated-surface border border-border-hairline rounded overflow-hidden">
+                                <div class="px-md py-xs bg-header-surface border-b border-border-hairline flex items-center justify-between">
+                                    <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">ÇF-1</span>
+                                    <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Tamamlandı</span>
+                                </div>
+                                <div class="divide-y divide-border-hairline">
+                                    <div class="px-md py-sm flex items-center justify-between gap-sm bg-row-tint">
+                                        <div class="flex items-baseline gap-sm">
+                                            <span class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Emre Yılmaz</span>
+                                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">1820</span>
+                                        </div>
+                                        <span class="font-mono text-mono-md text-gold-accent tabular-nums" data-design-text-token="mono-md">1</span>
+                                    </div>
+                                    <div class="px-md py-sm flex items-center justify-between gap-sm">
+                                        <div class="flex items-baseline gap-sm">
+                                            <span class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Ahmet K.</span>
+                                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">1695</span>
+                                        </div>
+                                        <span class="font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">0</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- QF 2 -->
+                            <div class="bg-elevated-surface border border-border-hairline rounded overflow-hidden">
+                                <div class="px-md py-xs bg-header-surface border-b border-border-hairline flex items-center justify-between">
+                                    <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">ÇF-2</span>
+                                    <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Tamamlandı</span>
+                                </div>
+                                <div class="divide-y divide-border-hairline">
+                                    <div class="px-md py-sm flex items-center justify-between gap-sm bg-row-tint">
+                                        <div class="flex items-baseline gap-sm">
+                                            <span class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Kerem Aydın</span>
+                                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">1745</span>
+                                        </div>
+                                        <span class="font-mono text-mono-md text-gold-accent tabular-nums" data-design-text-token="mono-md">1</span>
+                                    </div>
+                                    <div class="px-md py-sm flex items-center justify-between gap-sm">
+                                        <div class="flex items-baseline gap-sm">
+                                            <span class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Can Özkan</span>
+                                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">1610</span>
+                                        </div>
+                                        <span class="font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">0</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- QF 3 (User's Match) -->
+                            <div class="bg-elevated-surface border border-border-hairline rounded overflow-hidden" style="border-left: 3px solid #C8A252;">
+                                <div class="px-md py-xs bg-header-surface border-b border-border-hairline flex items-center justify-between">
+                                    <span class="font-mono text-mono-sm text-gold-accent tabular-nums" data-design-text-token="mono-sm">ÇF-3</span>
+                                    <span class="font-label text-label-sm uppercase text-olive-live" data-design-text-token="label-sm">OYNANIYOR</span>
+                                </div>
+                                <div class="divide-y divide-border-hairline">
+                                    <div class="px-md py-sm flex items-center justify-between gap-sm">
+                                        <div class="flex items-baseline gap-sm">
+                                            <span class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Zeynep Demir</span>
+                                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">1760</span>
+                                        </div>
+                                        <span class="font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">—</span>
+                                    </div>
+                                    <div class="px-md py-sm flex items-center justify-between gap-sm bg-row-tint">
+                                        <div class="flex items-baseline gap-sm">
+                                            <span class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Turan M.</span>
+                                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">1640</span>
+                                        </div>
+                                        <span class="font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">—</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- QF 4 -->
+                            <div class="bg-elevated-surface border border-border-hairline rounded overflow-hidden">
+                                <div class="px-md py-xs bg-header-surface border-b border-border-hairline flex items-center justify-between">
+                                    <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">ÇF-4</span>
+                                    <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Tamamlandı</span>
+                                </div>
+                                <div class="divide-y divide-border-hairline">
+                                    <div class="px-md py-sm flex items-center justify-between gap-sm bg-row-tint">
+                                        <div class="flex items-baseline gap-sm">
+                                            <span class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Selin Çelik</span>
+                                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">1725</span>
+                                        </div>
+                                        <span class="font-mono text-mono-md text-gold-accent tabular-nums" data-design-text-token="mono-md">1</span>
+                                    </div>
+                                    <div class="px-md py-sm flex items-center justify-between gap-sm">
+                                        <div class="flex items-baseline gap-sm">
+                                            <span class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Deniz Kaya</span>
+                                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">1795</span>
+                                        </div>
+                                        <span class="font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Yarı Final (2 Matches, Centered) -->
+                    <div class="flex flex-col gap-md">
+                        <div class="pb-xs border-b border-border-hairline flex items-center justify-between">
+                            <span class="font-label text-label-sm uppercase tracking-wider text-text-secondary" data-design-text-token="label-sm">YARI FİNAL</span>
+                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">2 Maç</span>
+                        </div>
+
+                        <div class="flex-1 flex flex-col justify-around gap-xl py-lg">
+                            <!-- SF 1 -->
+                            <div class="bg-elevated-surface border border-border-hairline rounded overflow-hidden">
+                                <div class="px-md py-xs bg-header-surface border-b border-border-hairline flex items-center justify-between">
+                                    <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">YF-1</span>
+                                    <span class="font-label text-label-sm uppercase text-olive-live" data-design-text-token="label-sm">OYNANIYOR</span>
+                                </div>
+                                <div class="divide-y divide-border-hairline">
+                                    <div class="px-md py-sm flex items-center justify-between gap-sm">
+                                        <div class="flex items-baseline gap-sm">
+                                            <span class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Emre Yılmaz</span>
+                                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">1820</span>
+                                        </div>
+                                        <span class="font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">—</span>
+                                    </div>
+                                    <div class="px-md py-sm flex items-center justify-between gap-sm">
+                                        <div class="flex items-baseline gap-sm">
+                                            <span class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Kerem Aydın</span>
+                                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">1745</span>
+                                        </div>
+                                        <span class="font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">—</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SF 2 -->
+                            <div class="bg-elevated-surface border border-border-hairline rounded overflow-hidden">
+                                <div class="px-md py-xs bg-header-surface border-b border-border-hairline flex items-center justify-between">
+                                    <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">YF-2</span>
+                                    <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Bekleniyor</span>
+                                </div>
+                                <div class="divide-y divide-border-hairline">
+                                    <div class="px-md py-sm flex items-center justify-between gap-sm">
+                                        <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">ÇF-3 Galibi</span>
+                                        <span class="font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">—</span>
+                                    </div>
+                                    <div class="px-md py-sm flex items-center justify-between gap-sm">
+                                        <div class="flex items-baseline gap-sm">
+                                            <span class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Selin Çelik</span>
+                                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">1725</span>
+                                        </div>
+                                        <span class="font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">—</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 3: Final & Şampiyon (Centered) -->
+                    <div class="flex flex-col gap-md">
+                        <div class="pb-xs border-b border-border-hairline flex items-center justify-between">
+                            <span class="font-label text-label-sm uppercase tracking-wider text-text-secondary" data-design-text-token="label-sm">FİNAL</span>
+                            <span class="font-mono text-mono-sm text-gold-accent tabular-nums" data-design-text-token="mono-sm">Kupa Maçı</span>
+                        </div>
+
+                        <div class="flex-1 flex flex-col justify-center gap-lg py-lg">
+                            <!-- Final Match -->
+                            <div class="bg-elevated-surface border border-border-strip rounded overflow-hidden" style="border-left: 3px solid #C8A252;">
+                                <div class="px-md py-xs bg-header-surface border-b border-border-hairline flex items-center justify-between">
+                                    <span class="font-mono text-mono-sm text-gold-accent tabular-nums" data-design-text-token="mono-sm">FİNAL</span>
+                                    <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Bekleniyor</span>
+                                </div>
+                                <div class="divide-y divide-border-hairline">
+                                    <div class="px-md py-md flex items-center justify-between gap-sm">
+                                        <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">YF-1 Galibi</span>
+                                        <span class="font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">—</span>
+                                    </div>
+                                    <div class="px-md py-md flex items-center justify-between gap-sm">
+                                        <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">YF-2 Galibi</span>
+                                        <span class="font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">—</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Champion Slot -->
+                            <div class="bg-strip-surface border border-border-strip rounded px-md py-md flex items-center justify-between gap-md">
+                                <div class="flex items-center gap-sm">
+                                    <span class="material-symbols-outlined text-title-md text-gold-accent" aria-hidden="true">emoji_events</span>
+                                    <span class="font-label text-label-sm uppercase tracking-wider text-text-secondary" data-design-text-token="label-sm">ŞAMPİYON</span>
+                                </div>
+                                <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Henüz belirlenmedi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+</div>
+
+
+
+</body></html>
