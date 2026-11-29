@@ -1,7 +1,10 @@
-<!DOCTYPE html><html lang="tr" class="dark"><head>
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eleme Ağacı — Satranç Turnuva Merkezi</title>
+    <title>Eleme Ağacı — ZUG</title>
+    <link rel="icon" type="image/svg+xml" href="assets/zug-icon.svg">
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -117,14 +120,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <header class="sticky top-0 z-20 bg-header-surface border-b border-border-hairline">
         <div class="max-w-6xl mx-auto px-xl py-md flex items-center justify-between gap-lg">
 
-            <!-- Left: Minimal Monochrome Chess Knight Icon + Bold Brand -->
-            <a href="../satranc-turnuva-merkezi-dark/SatrancTurnuvaMerkeziDark.html" class="flex items-center gap-sm shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent rounded">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="text-text-primary shrink-0" aria-hidden="true">
-                    <path d="M19 20H5v-1.5c0-.8.6-1.5 1.4-1.5h11.2c.8 0 1.4.7 1.4 1.5V20Z"></path>
-                    <path d="M8 17c.5-2.5 1.5-4.5 3-6-1.5.5-3.2.5-4.5-.5-.6-.5-.7-1.4-.2-2l2.2-2.7c.4-.5.5-1.2.3-1.8L8.5 3l3 .8c2.8.7 5.2 2.8 6 5.6.7 2.4.3 5.2-.5 7.6"></path>
-                    <circle cx="11.5" cy="7.5" r="0.6" fill="currentColor" stroke="none"></circle>
-                </svg>
-                <span class="font-headline text-headline-md text-text-primary tracking-tight" data-design-text-token="headline-md">Satranç Turnuva</span>
+            <!-- Left: ZUG Logo -->
+            <a href="index.html" class="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent rounded">
+                <img src="assets/zug-logo.svg" alt="ZUG" class="h-7 w-auto">
             </a>
 
             <!-- Center: Minimal Tournament Dropdown Selector + Olive Live Text -->
@@ -134,10 +132,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <span class="font-label text-label-sm uppercase tracking-wider text-olive-live shrink-0" data-design-text-token="label-sm">OYNANIYOR</span>
                     <span class="material-symbols-outlined text-title-md text-text-secondary" aria-hidden="true">expand_more</span>
                 </button>
+
+                <!-- Dropdown Menu -->
+                <div id="tournament-dropdown-menu" role="listbox" aria-label="Turnuva seçimi" hidden class="absolute left-0 top-full mt-xs w-full min-w-max bg-elevated-surface border border-border-hairline rounded py-xs z-30">
+                    <button type="button" role="option" aria-selected="true" data-tournament="Güz Dönemi Turnuvası · İsviçre · Tur 3/5" class="tournament-option w-full text-left px-lg py-sm flex items-center justify-between gap-xl hover:bg-row-tint transition-colors duration-state-change ease-state-change">
+                        <span class="font-body text-body-md text-text-primary" data-design-text-token="body-md">Güz Dönemi Turnuvası · İsviçre · Tur 3/5</span>
+                        <span class="font-label text-label-sm uppercase text-olive-live" data-design-text-token="label-sm">OYNANIYOR</span>
+                    </button>
+                    <button type="button" role="option" aria-selected="false" data-tournament="Hızlı Satranç Açık · İsviçre · Tur 5/5" class="tournament-option w-full text-left px-lg py-sm flex items-center justify-between gap-xl hover:bg-row-tint transition-colors duration-state-change ease-state-change">
+                        <span class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Hızlı Satranç Açık · İsviçre · Tur 5/5</span>
+                        <span class="font-label text-label-sm uppercase text-text-secondary" data-design-text-token="label-sm">TAMAMLANDI</span>
+                    </button>
+                </div>
             </div>
 
-            <!-- Right: Plain Text User + Subtle Text Link "Çıkış" -->
+            <!-- Right: Role Panel Shortcuts + User + Logout -->
             <div class="flex items-center gap-lg shrink-0">
+                <a href="hakem.html" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent rounded">Hakem</a>
+                <a href="admin.html" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent rounded">Yönetim</a>
+                <span class="h-3.5 w-px bg-border-hairline" aria-hidden="true"></span>
                 <span class="font-body text-body-md text-text-primary tabular-nums" data-design-text-token="body-md">Turan M. · 1640</span>
                 <a href="#" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent rounded" data-design-text-token="body-sm">Çıkış</a>
             </div>
@@ -178,20 +191,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Tabs & Knockout Bracket -->
         <section aria-label="Eleme ağacı" class="flex flex-col gap-lg">
-            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+            <div class="w-full">
                 <!-- Single Compact Toolbar Row -->
                 <div class="flex flex-wrap items-center justify-between gap-lg border-b border-border-hairline pb-0">
-                    <div role="tablist" aria-label="Turnuva görünümleri" class="flex items-center gap-xl">
-                        <a role="tab" href="../satranc-turnuva-merkezi-dark/SatrancTurnuvaMerkeziDark.html" aria-selected="false" class="relative pb-md pt-xs font-label text-label-lg text-text-secondary hover:text-text-primary border-b-2 border-transparent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
+                    <nav aria-label="Turnuva görünümleri" class="flex items-center gap-xl">
+                        <a href="index.html" class="relative pb-md pt-xs font-label text-label-lg text-text-secondary hover:text-text-primary border-b-2 border-transparent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
                             <span data-design-text-token="label-lg">Canlı Eşleştirmeler</span>
                         </a>
-                        <a role="tab" href="../puan-tablosu/PuanTablosu.html" aria-selected="false" class="relative pb-md pt-xs font-label text-label-lg text-text-secondary hover:text-text-primary border-b-2 border-transparent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
+                        <a href="puan-tablosu.html" class="relative pb-md pt-xs font-label text-label-lg text-text-secondary hover:text-text-primary border-b-2 border-transparent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
                             <span data-design-text-token="label-lg">Puan Tablosu</span>
                         </a>
-                        <a role="tab" href="#" aria-selected="true" class="relative pb-md pt-xs font-label text-label-lg text-text-primary border-b-2 border-gold-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
+                        <a href="eleme-agaci.html" aria-current="page" class="relative pb-md pt-xs font-label text-label-lg text-text-primary border-b-2 border-gold-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
                             <span data-design-text-token="label-lg">Eleme Ağacı</span>
                         </a>
-                    </div>
+                    </nav>
 
                     <span class="font-body text-body-sm text-text-secondary mb-sm" data-design-text-token="body-sm">İlk 8 Oyuncu · Tekli Eleme</span>
                 </div>
@@ -405,6 +418,46 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
 </div>
 
+<script>
+    (function () {
+      var dropdownBtn = document.getElementById('tournament-dropdown-btn');
+      var dropdownMenu = document.getElementById('tournament-dropdown-menu');
+      var selectedLabel = document.getElementById('selected-tournament-label');
 
+      if (dropdownBtn && dropdownMenu) {
+        dropdownBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isOpen = !dropdownMenu.hasAttribute('hidden');
+          if (isOpen) {
+            dropdownMenu.setAttribute('hidden', '');
+            dropdownBtn.setAttribute('aria-expanded', 'false');
+          } else {
+            dropdownMenu.removeAttribute('hidden');
+            dropdownBtn.setAttribute('aria-expanded', 'true');
+          }
+        });
 
-</body></html>
+        document.addEventListener('click', function () {
+          dropdownMenu.setAttribute('hidden', '');
+          dropdownBtn.setAttribute('aria-expanded', 'false');
+        });
+
+        var options = dropdownMenu.querySelectorAll('.tournament-option');
+        options.forEach(function (opt) {
+          opt.addEventListener('click', function () {
+            var name = opt.getAttribute('data-tournament');
+            if (name && selectedLabel) {
+              selectedLabel.textContent = name;
+            }
+            options.forEach(function (o) { o.setAttribute('aria-selected', 'false'); });
+            opt.setAttribute('aria-selected', 'true');
+            dropdownMenu.setAttribute('hidden', '');
+            dropdownBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+    })();
+</script>
+
+</body>
+</html>
