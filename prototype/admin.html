@@ -1,7 +1,10 @@
-<!DOCTYPE html><html lang="tr" class="dark"><head>
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yönetici Paneli — Satranç Turnuva Merkezi</title>
+    <title>Yönetici Paneli — ZUG</title>
+    <link rel="icon" type="image/svg+xml" href="assets/zug-icon.svg">
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -117,13 +120,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <aside class="relative z-20 w-60 shrink-0 min-h-[1024px] bg-header-surface border-r border-border-hairline flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
         <div>
             <!-- Top Brand -->
-            <div class="px-lg py-lg border-b border-border-hairline flex items-center gap-sm">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="text-text-primary shrink-0" aria-hidden="true">
-                    <path d="M19 20H5v-1.5c0-.8.6-1.5 1.4-1.5h11.2c.8 0 1.4.7 1.4 1.5V20Z"></path>
-                    <path d="M8 17c.5-2.5 1.5-4.5 3-6-1.5.5-3.2.5-4.5-.5-.6-.5-.7-1.4-.2-2l2.2-2.7c.4-.5.5-1.2.3-1.8L8.5 3l3 .8c2.8.7 5.2 2.8 6 5.6.7 2.4.3 5.2-.5 7.6"></path>
-                    <circle cx="11.5" cy="7.5" r="0.6" fill="currentColor" stroke="none"></circle>
-                </svg>
-                <span class="font-headline text-headline-md text-text-primary tracking-tight" data-design-text-token="headline-md">Satranç Turnuva</span>
+            <div class="px-lg py-lg border-b border-border-hairline flex items-center">
+                <a href="index.html" class="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent rounded">
+                    <img src="assets/zug-logo.svg" alt="ZUG" class="h-7 w-auto">
+                </a>
             </div>
 
             <!-- Navigation Items -->
@@ -132,13 +132,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <a href="#" class="px-lg py-sm text-text-secondary hover:text-text-primary hover:bg-row-tint font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Turnuvalar</a>
                 <a href="#" class="px-lg py-sm text-text-secondary hover:text-text-primary hover:bg-row-tint font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Salon &amp; Masalar</a>
                 <a href="#" class="px-lg py-sm text-text-secondary hover:text-text-primary hover:bg-row-tint font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Oyuncular &amp; Roller</a>
-                <a href="../hakem-paneli/HakemPaneli.html" class="px-lg py-sm text-text-secondary hover:text-text-primary hover:bg-row-tint font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Hakem Paneli</a>
+                <a href="hakem.html" class="px-lg py-sm text-text-secondary hover:text-text-primary hover:bg-row-tint font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Hakem Paneli</a>
             </nav>
         </div>
 
         <!-- Bottom Admin Info -->
-        <div class="px-lg py-md border-t border-border-hairline">
+        <div class="px-lg py-md border-t border-border-hairline flex items-center justify-between gap-sm">
             <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Admin: Turan M.</span>
+            <a href="index.html" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Ana Ekran</a>
         </div>
     </aside>
 
@@ -374,6 +375,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
 </div>
 
-
-
-</body></html>
+</body>
+</html>

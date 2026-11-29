@@ -1,7 +1,10 @@
-<!DOCTYPE html><html lang="tr" class="dark"><head>
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Satranç Turnuva Merkezi</title>
+    <title>Canlı Eşleştirmeler — ZUG</title>
+    <link rel="icon" type="image/svg+xml" href="assets/zug-icon.svg">
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -117,14 +120,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <header class="sticky top-0 z-20 bg-header-surface border-b border-border-hairline">
         <div class="max-w-6xl mx-auto px-xl py-md flex items-center justify-between gap-lg">
 
-            <!-- Left: Minimal Monochrome Chess Knight Icon + Bold Brand -->
-            <a href="#" class="flex items-center gap-sm shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent rounded">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="text-text-primary shrink-0" aria-hidden="true">
-                    <path d="M19 20H5v-1.5c0-.8.6-1.5 1.4-1.5h11.2c.8 0 1.4.7 1.4 1.5V20Z"></path>
-                    <path d="M8 17c.5-2.5 1.5-4.5 3-6-1.5.5-3.2.5-4.5-.5-.6-.5-.7-1.4-.2-2l2.2-2.7c.4-.5.5-1.2.3-1.8L8.5 3l3 .8c2.8.7 5.2 2.8 6 5.6.7 2.4.3 5.2-.5 7.6"></path>
-                    <circle cx="11.5" cy="7.5" r="0.6" fill="currentColor" stroke="none"></circle>
-                </svg>
-                <span class="font-headline text-headline-md text-text-primary tracking-tight" data-design-text-token="headline-md">Satranç Turnuva</span>
+            <!-- Left: ZUG Logo -->
+            <a href="index.html" class="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent rounded">
+                <img src="assets/zug-logo.svg" alt="ZUG" class="h-7 w-auto">
             </a>
 
             <!-- Center: Minimal Tournament Dropdown Selector + Olive Live Text -->
@@ -148,8 +146,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
             </div>
 
-            <!-- Right: Plain Text User + Subtle Text Link "Çıkış" -->
+            <!-- Right: Role Panel Shortcuts + User + Logout -->
             <div class="flex items-center gap-lg shrink-0">
+                <a href="hakem.html" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent rounded">Hakem</a>
+                <a href="admin.html" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent rounded">Yönetim</a>
+                <span class="h-3.5 w-px bg-border-hairline" aria-hidden="true"></span>
                 <span class="font-body text-body-md text-text-primary tabular-nums" data-design-text-token="body-md">Turan M. · 1640</span>
                 <a href="#" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent rounded" data-design-text-token="body-sm">Çıkış</a>
             </div>
@@ -193,20 +194,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Tabs & Search Toolbar + Main Table -->
         <section aria-label="Turnuva masaları" class="flex flex-col gap-lg">
-            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
-                <!-- Single Compact Toolbar Row: Left Tabs + Right Search -->
+            <div class="w-full">
+                <!-- Single Compact Toolbar Row: Left Navigation Tabs + Right Search -->
                 <div class="flex flex-wrap items-center justify-between gap-lg border-b border-border-hairline pb-0">
-                    <div role="tablist" aria-label="Turnuva görünümleri" class="flex items-center gap-xl">
-                        <button role="tab" id="tab-pairings" aria-selected="true" aria-controls="panel-pairings" tabindex="0" class="tab-btn relative pb-md pt-xs font-label text-label-lg text-text-primary border-b-2 border-gold-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
+                    <nav aria-label="Turnuva görünümleri" class="flex items-center gap-xl">
+                        <a href="index.html" aria-current="page" class="relative pb-md pt-xs font-label text-label-lg text-text-primary border-b-2 border-gold-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
                             <span data-design-text-token="label-lg">Canlı Eşleştirmeler</span>
-                        </button>
-                        <button role="tab" id="tab-standings" aria-selected="false" aria-controls="panel-standings" tabindex="-1" class="tab-btn relative pb-md pt-xs font-label text-label-lg text-text-secondary hover:text-text-primary border-b-2 border-transparent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
+                        </a>
+                        <a href="puan-tablosu.html" class="relative pb-md pt-xs font-label text-label-lg text-text-secondary hover:text-text-primary border-b-2 border-transparent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
                             <span data-design-text-token="label-lg">Puan Tablosu</span>
-                        </button>
-                        <button role="tab" id="tab-bracket" aria-selected="false" aria-controls="panel-bracket" tabindex="-1" class="tab-btn relative pb-md pt-xs font-label text-label-lg text-text-secondary hover:text-text-primary border-b-2 border-transparent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
+                        </a>
+                        <a href="eleme-agaci.html" class="relative pb-md pt-xs font-label text-label-lg text-text-secondary hover:text-text-primary border-b-2 border-transparent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
                             <span data-design-text-token="label-lg">Eleme Ağacı</span>
-                        </button>
-                    </div>
+                        </a>
+                    </nav>
 
                     <!-- Right: Compact Dark Search Input -->
                     <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="return false;" class="relative flex items-center w-64 mb-sm">
@@ -215,8 +216,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     </form>
                 </div>
 
-                <!-- Tab Panel 1: Canlı Eşleştirmeler (Active) -->
-                <div role="tabpanel" id="panel-pairings" aria-labelledby="tab-pairings" tabindex="0" class="pt-lg">
+                <!-- Main Table: Canlı Eşleştirmeler -->
+                <div class="pt-lg">
                     <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full bg-elevated-surface border border-border-hairline rounded overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead class="bg-header-surface border-b border-border-hairline">
@@ -399,23 +400,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                         </div>
                     </div>
                 </div>
-
-                <!-- Tab Panel 2: Puan Tablosu (Hidden by default) -->
-                <div role="tabpanel" id="panel-standings" aria-labelledby="tab-standings" tabindex="0" hidden class="pt-lg">
-                    <div class="bg-elevated-surface border border-border-hairline rounded p-xl text-center">
-                        <p class="font-title text-title-md text-text-primary mb-xs" data-design-text-token="title-md">Puan Tablosu · Tur 3/5</p>
-                        <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Tur 3 maçları tamamlandığında güncel İsviçre sıralaması burada yayınlanacaktır.</p>
-                    </div>
-                </div>
-
-                <!-- Tab Panel 3: Eleme Ağacı (Hidden by default) -->
-                <div role="tabpanel" id="panel-bracket" aria-labelledby="tab-bracket" tabindex="0" hidden class="pt-lg">
-                    <div class="bg-elevated-surface border border-border-hairline rounded p-xl text-center">
-                        <p class="font-title text-title-md text-text-primary mb-xs" data-design-text-token="title-md">Eleme Ağacı</p>
-                        <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">İsviçre turları sonrasında ilk 8 oyuncu için eleme eşleşmeleri oluşturulacaktır.</p>
-                    </div>
-                </div>
-
             </div>
         </section>
 
@@ -461,34 +445,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
-      var tabs = document.querySelectorAll('[role="tab"]');
-      var panels = document.querySelectorAll('[role="tabpanel"]');
-
-      tabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          tabs.forEach(function (t) {
-            t.setAttribute('aria-selected', 'false');
-            t.setAttribute('tabindex', '-1');
-            t.classList.remove('text-text-primary', 'border-gold-accent');
-            t.classList.add('text-text-secondary', 'border-transparent');
-          });
-          panels.forEach(function (p) {
-            p.setAttribute('hidden', '');
-          });
-
-          tab.setAttribute('aria-selected', 'true');
-          tab.setAttribute('tabindex', '0');
-          tab.classList.remove('text-text-secondary', 'border-transparent');
-          tab.classList.add('text-text-primary', 'border-gold-accent');
-
-          var targetId = tab.getAttribute('aria-controls');
-          var targetPanel = document.getElementById(targetId);
-          if (targetPanel) {
-            targetPanel.removeAttribute('hidden');
-          }
-        });
-      });
-
       var searchInput = document.getElementById('pairings-search');
       var rows = document.querySelectorAll('.pairing-row');
       var emptyState = document.getElementById('pairings-empty');
@@ -520,6 +476,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     })();
 </script>
 
-
-
-</body></html>
+</body>
+</html>
