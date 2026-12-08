@@ -1,8 +1,13 @@
+﻿# Maven & Java
+target/
+*.class
+*.jar
+*.war
+
+# IDE & Sistem
 .idea/
 *.iml
 .vscode/
-target/
-build/
-application-local.properties
-.env
-node_modules/
+.DS_Store
+Thumbs.db
+*.log

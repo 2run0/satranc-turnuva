@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eleme Ağacı — ZUG</title>
+    <link rel="icon" type="image/svg+xml" href="assets/zug-icon.svg">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#161512',
+        'header-surface': '#1B1A17',
+        'elevated-surface': '#21201D',
+        'strip-surface': '#262420',
+        'row-tint': '#292722',
+        'border-hairline': '#2E2D29',
+        'border-strip': '#38352F',
+        'text-primary': '#ECEAE4',
+        'text-secondary': '#9B978E',
+        'gold-accent': '#C8A252',
+        'olive-live': '#7FA650',
+        'amber-pending': '#D49B42',
+        'dark-primary': '#C8A252',
+        'dark-on-primary': '#161512',
+      },
+      borderRadius: { 'none': '0px', 'sm': '2px', 'DEFAULT': '4px' },
+      spacing: { 'xs': '4px', 'sm': '8px', 'md': '12px', 'lg': '16px', 'xl': '24px', '2xl': '32px' },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: { 'state-change': '120ms' },
+      transitionTimingFunction: { 'state-change': 'ease-out' },
+    },
+  },
+};
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <style>
+        .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+        .chessboard-watermark {
+          background-image: conic-gradient(
+            rgba(236, 234, 228, 0.035) 90deg,
+            transparent 90deg 180deg,
+            rgba(236, 234, 228, 0.035) 180deg 270deg,
+            transparent 270deg
+          );
+          background-size: 160px 160px;
+          background-position: top center;
+          -webkit-mask-image: radial-gradient(ellipse 115% 75% at 50% 0%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0) 85%);
+          mask-image: radial-gradient(ellipse 115% 75% at 50% 0%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0) 85%);
+        }
+    </style>
+</head>
+<body class="bg-canvas text-text-primary font-body antialiased">
+
+<div class="relative min-h-screen flex flex-col">
+    <div aria-hidden="true" class="chessboard-watermark pointer-events-none absolute inset-0 z-0"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-20 bg-header-surface border-b border-border-hairline">
+        <div class="max-w-6xl mx-auto px-xl py-md flex items-center justify-between gap-lg">
+            <a href="index.html" class="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent rounded">
+                <img src="assets/zug-logo.svg" alt="ZUG" class="h-7 w-auto">
+            </a>
+
+            <div class="relative hidden md:flex items-center">
+                <button id="tournament-dropdown-btn" type="button" aria-haspopup="listbox" aria-expanded="false" class="inline-flex items-center gap-md px-md py-xs rounded border border-transparent hover:border-border-hairline hover:bg-elevated-surface transition-colors">
+                    <span id="selected-tournament-label" class="font-label text-label-lg text-text-primary">Turnuvalar yükleniyor...</span>
+                    <span id="selected-tournament-status" class="font-label text-label-sm uppercase tracking-wider text-olive-live shrink-0"></span>
+                    <span class="material-symbols-outlined text-title-md text-text-secondary" aria-hidden="true">expand_more</span>
+                </button>
+                <div id="tournament-dropdown-menu" role="listbox" aria-label="Turnuva seçimi" hidden class="absolute left-0 top-full mt-xs w-full min-w-max bg-elevated-surface border border-border-hairline rounded py-xs z-30 shadow-lg"></div>
+            </div>
+
+            <div class="flex items-center gap-lg shrink-0">
+                <a href="hakem.html" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors">Hakem</a>
+                <a href="admin.html" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors">Yönetim</a>
+                <span class="h-3.5 w-px bg-border-hairline" aria-hidden="true"></span>
+                <span id="header-user-label" class="font-body text-body-md text-text-primary tabular-nums">Misafir</span>
+                <a id="header-auth-action" href="login.html" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors">Giriş</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-xl py-xl flex flex-col gap-xl">
+
+        <!-- Logged-in Player Strip -->
+        <section aria-label="Sıradaki maçın">
+            <div id="player-next-match-strip" class="bg-strip-surface border border-border-strip rounded px-lg py-md flex flex-wrap items-center justify-between gap-lg" style="border-left: 3px solid #C8A252;">
+                <span class="font-body text-body-sm text-text-secondary">Veriler yükleniyor...</span>
+            </div>
+        </section>
+
+        <!-- Tabs & Knockout Bracket -->
+        <section aria-label="Eleme ağacı" class="flex flex-col gap-lg">
+            <div class="w-full">
+                <div class="flex flex-wrap items-center justify-between gap-lg border-b border-border-hairline pb-0">
+                    <nav aria-label="Turnuva görünümleri" class="flex items-center gap-xl">
+                        <a href="index.html" class="relative pb-md pt-xs font-label text-label-lg text-text-secondary hover:text-text-primary border-b-2 border-transparent transition-colors">Canlı Eşleştirmeler</a>
+                        <a href="puan-tablosu.html" class="relative pb-md pt-xs font-label text-label-lg text-text-secondary hover:text-text-primary border-b-2 border-transparent transition-colors">Puan Tablosu</a>
+                        <a href="eleme-agaci.html" aria-current="page" class="relative pb-md pt-xs font-label text-label-lg text-text-primary border-b-2 border-gold-accent">Eleme Ağacı</a>
+                    </nav>
+
+                    <span id="bracket-meta-label" class="font-body text-body-sm text-text-secondary mb-sm">Tekli Eleme</span>
+                </div>
+
+                <!-- Dynamic Bracket Container -->
+                <div id="bracket-container" class="pt-xl">
+                    <div class="bg-elevated-surface border border-border-hairline rounded p-xl text-center font-body text-body-sm text-text-secondary">
+                        Eleme ağacı yükleniyor...
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="js/api.js"></script>
+<script>
+(function () {
+    'use strict';
+
+    let allTournaments = [];
+    let currentTournament = null;
+    let bracketData = null;
+
+    const container = document.getElementById('bracket-container');
+    const metaLabel = document.getElementById('bracket-meta-label');
+
+    function shortCodeForRound(label, index) {
+        if (label === 'Final') return 'FİNAL';
+        if (label === 'Yarı Final') return 'YF-' + index;
+        if (label === 'Çeyrek Final') return 'ÇF-' + index;
+        if (label === 'Son 16') return 'S16-' + index;
+        return 'M-' + index;
+    }
+
+    function renderMatchStatus(m) {
+        if (m.bay) {
+            return '<span class="font-label text-label-sm uppercase text-gold-accent">BAY</span>';
+        }
+        if (m.onayDurumu === 'ONAYLANDI') {
+            return '<span class="font-body text-body-sm text-text-secondary">Tamamlandı</span>';
+        }
+        if (m.onayDurumu === 'ITIRAZ') {
+            return '<span class="font-label text-label-sm uppercase text-amber-pending">İTİRAZ</span>';
+        }
+        if (m.beyazOyuncuId && m.siyahOyuncuId) {
+            const boardSuffix = m.masaNo ? (' · ' + ZugApi.formatBoardCode(m.bolgeAdi, m.masaNo)) : '';
+            return '<span class="font-label text-label-sm uppercase text-olive-live">OYNANIYOR' + ZugApi.escapeHtml(boardSuffix) + '</span>';
+        }
+        return '<span class="font-body text-body-sm text-text-secondary">Bekleniyor</span>';
+    }
+
+    function renderPlayerRow(playerId, name, elo, isWinner, scoreText, fallbackLabel) {
+        const bgCls = isWinner ? 'bg-row-tint' : '';
+        const nameCls = playerId
+            ? (isWinner ? 'font-title text-title-md text-text-primary' : 'font-body text-body-md text-text-primary')
+            : 'font-body text-body-sm text-text-secondary';
+        const scoreCls = isWinner ? 'text-gold-accent' : 'text-text-secondary';
+
+        if (!playerId) {
+            return '<div class="px-md py-sm flex items-center justify-between gap-sm ' + bgCls + '">' +
+                '<span class="' + nameCls + '">' + ZugApi.escapeHtml(fallbackLabel) + '</span>' +
+                '<span class="font-mono text-mono-md text-text-secondary tabular-nums">—</span>' +
+                '</div>';
+        }
+
+        return '<div class="px-md py-sm flex items-center justify-between gap-sm ' + bgCls + '">' +
+            '<div class="flex items-baseline gap-sm min-w-0">' +
+            '  <span class="' + nameCls + ' truncate">' + ZugApi.escapeHtml(name) + '</span>' +
+            (elo ? '  <span class="font-mono text-mono-sm text-text-secondary tabular-nums">' + ZugApi.escapeHtml(elo) + '</span>' : '') +
+            '</div>' +
+            '<span class="font-mono text-mono-md ' + scoreCls + ' tabular-nums shrink-0">' + ZugApi.escapeHtml(scoreText) + '</span>' +
+            '</div>';
+    }
+
+    function renderBracket() {
+        const user = ZugApi.getCurrentUser();
+
+        if (!currentTournament) {
+            metaLabel.textContent = 'Turnuva seçilmedi';
+            container.innerHTML = '<div class="bg-elevated-surface border border-border-hairline rounded p-xl text-center font-body text-body-sm text-text-secondary">Henüz kayıtlı turnuva bulunmuyor.</div>';
+            return;
+        }
+
+        if (currentTournament.turnuvaTipi !== 'ELEME') {
+            metaLabel.textContent = ZugApi.formatTournamentType(currentTournament.turnuvaTipi) + ' Turnuvası';
+            const knockoutTournaments = allTournaments.filter(function (t) { return t.turnuvaTipi === 'ELEME'; });
+            const switchButtons = knockoutTournaments.length > 0
+                ? '<div class="mt-4 flex flex-wrap justify-center gap-sm">' +
+                  knockoutTournaments.map(function (kt) {
+                      return '<button type="button" data-switch-id="' + kt.turnuvaId + '" class="switch-ko-btn px-md py-xs rounded bg-dark-primary text-dark-on-primary font-title text-title-md hover:opacity-90">' +
+                          ZugApi.escapeHtml(kt.turnuvaAdi) + ' Ağacını Aç</button>';
+                  }).join('') + '</div>'
+                : '<div class="mt-4"><a href="admin.html" class="inline-block px-md py-xs rounded bg-dark-primary text-dark-on-primary font-title text-title-md hover:opacity-90">Yönetim Panelinden Eleme Turnuvası Oluştur</a></div>';
+
+            container.innerHTML =
+                '<div class="bg-elevated-surface border border-border-hairline rounded p-xl text-center">' +
+                '  <p class="font-title text-title-md text-text-primary mb-xs">Seçili turnuva Eleme (Knockout) formatında değil.</p>' +
+                '  <p class="font-body text-body-sm text-text-secondary">Eleme ağacı yalnızca <span class="font-mono text-gold-accent">ELEME</span> tipindeki turnuvalar için görüntülenir.</p>' +
+                switchButtons +
+                '</div>';
+
+            container.querySelectorAll('.switch-ko-btn').forEach(function (btn) {
+                btn.onclick = function () {
+                    const id = Number(btn.getAttribute('data-switch-id'));
+                    const chosen = allTournaments.find(function (t) { return t.turnuvaId === id; });
+                    if (chosen) {
+                        ZugApi.setSelectedTournamentId(id);
+                        refreshAll();
+                    }
+                };
+            });
+            return;
+        }
+
+        if (!bracketData || !bracketData.turlar || bracketData.turlar.length === 0) {
+            metaLabel.textContent = 'Eleme Ağacı Hazırlıkta';
+            container.innerHTML =
+                '<div class="bg-elevated-surface border border-border-hairline rounded p-xl text-center flex flex-col items-center gap-md">' +
+                '  <span class="material-symbols-outlined text-3xl text-gold-accent">account_tree</span>' +
+                '  <div>' +
+                '    <p class="font-title text-title-md text-text-primary">Eleme ağacı henüz üretilmedi.</p>' +
+                '    <p class="font-body text-body-sm text-text-secondary mt-xs">En az 2 aktif katılımcı ekledikten sonra tek tıkla seribaşı ağacını ve 1. tur masalarını oluşturabilirsiniz.</p>' +
+                '  </div>' +
+                '  <div class="flex items-center gap-md">' +
+                '    <button type="button" id="btn-generate-bracket" class="px-lg py-sm rounded bg-dark-primary text-dark-on-primary font-title text-title-md hover:opacity-90">Eleme Ağacını Oluştur</button>' +
+                '    <a href="admin.html" class="px-lg py-sm rounded border border-border-strip bg-header-surface text-text-primary font-label text-label-lg hover:bg-row-tint">Katılımcıları Yönet</a>' +
+                '  </div>' +
+                '</div>';
+
+            const genBtn = document.getElementById('btn-generate-bracket');
+            if (genBtn) {
+                genBtn.onclick = async function () {
+                    genBtn.disabled = true;
+                    try {
+                        await ZugApi.api.tournaments.generateBracket(currentTournament.turnuvaId);
+                        ZugApi.showToast('Eleme ağacı ve 1. tur masaları oluşturuldu.', 'success');
+                        await refreshAll();
+                    } catch (err) {
+                        ZugApi.showApiError(err, 'Ağaç oluşturulamadı');
+                        genBtn.disabled = false;
+                    }
+                };
+            }
+            return;
+        }
+
+        metaLabel.textContent = bracketData.agacBoyutu + ' Oyunculu Ağaç · Tekli Eleme';
+
+        const colCount = bracketData.turlar.length;
+        const gridColsClass = colCount === 1
+            ? 'grid-cols-1 max-w-md mx-auto'
+            : (colCount === 2 ? 'grid-cols-1 lg:grid-cols-2' : (colCount === 3 ? 'grid-cols-1 lg:grid-cols-3' : 'grid-cols-1 lg:grid-cols-4'));
+
+        const columnsHtml = bracketData.turlar.map(function (round, rIdx) {
+            const isFinalRound = (rIdx === colCount - 1);
+            const rightBadge = isFinalRound
+                ? '<span class="font-mono text-mono-sm text-gold-accent tabular-nums">Kupa Maçı</span>'
+                : '<span class="font-mono text-mono-sm text-text-secondary tabular-nums">' + round.maclar.length + ' Maç</span>';
+
+            const cardsHtml = round.maclar.map(function (m) {
+                const code = shortCodeForRound(round.turEtiketi, m.macSirasi);
+                const isUserMatch = user && (m.beyazOyuncuId === user.kullaniciId || m.siyahOyuncuId === user.kullaniciId);
+                const highlightBorder = (isUserMatch || isFinalRound) ? ' style="border-left: 3px solid #C8A252;"' : '';
+                const codeCls = (isUserMatch || isFinalRound) ? 'text-gold-accent' : 'text-text-secondary';
+
+                const whiteWon = m.onayDurumu === 'ONAYLANDI' && m.sonuc === '1-0';
+                const blackWon = m.onayDurumu === 'ONAYLANDI' && m.sonuc === '0-1';
+                const whiteScore = m.onayDurumu === 'ONAYLANDI' ? (whiteWon ? '1' : (blackWon ? '0' : '—')) : '—';
+                const blackScore = m.onayDurumu === 'ONAYLANDI' ? (blackWon ? '1' : (whiteWon ? '0' : '—')) : '—';
+
+                const prevLabel = rIdx > 0 ? shortCodeForRound(bracketData.turlar[rIdx - 1].turEtiketi, (m.macSirasi * 2) - 1) + ' Galibi' : 'Bekleniyor';
+                const prevLabel2 = rIdx > 0 ? shortCodeForRound(bracketData.turlar[rIdx - 1].turEtiketi, m.macSirasi * 2) + ' Galibi' : (m.bay ? 'BAY' : 'Bekleniyor');
+
+                return '<div class="bg-elevated-surface border border-border-hairline rounded overflow-hidden"' + highlightBorder + '>' +
+                    '  <div class="px-md py-xs bg-header-surface border-b border-border-hairline flex items-center justify-between gap-sm">' +
+                    '    <span class="font-mono text-mono-sm ' + codeCls + ' tabular-nums">' + ZugApi.escapeHtml(code) + '</span>' +
+                    '    ' + renderMatchStatus(m) +
+                    '  </div>' +
+                    '  <div class="divide-y divide-border-hairline">' +
+                    renderPlayerRow(m.beyazOyuncuId, m.beyazOyuncuAdSoyad, m.beyazOyuncuElo, whiteWon, whiteScore, prevLabel) +
+                    renderPlayerRow(m.siyahOyuncuId, m.siyahOyuncuAdSoyad, m.siyahOyuncuElo, blackWon, blackScore, prevLabel2) +
+                    '  </div>' +
+                    '</div>';
+            }).join('');
+
+            const championCard = isFinalRound
+                ? '<div class="bg-strip-surface border border-border-strip rounded px-md py-md flex items-center justify-between gap-md mt-lg">' +
+                  '  <div class="flex items-center gap-sm">' +
+                  '    <span class="material-symbols-outlined text-title-md text-gold-accent" aria-hidden="true">emoji_events</span>' +
+                  '    <span class="font-label text-label-sm uppercase tracking-wider text-text-secondary">ŞAMPİYON</span>' +
+                  '  </div>' +
+                  (bracketData.sampiyonAdSoyad
+                      ? '  <span class="font-title text-title-md text-gold-accent">' + ZugApi.escapeHtml(bracketData.sampiyonAdSoyad) + '</span>'
+                      : '  <span class="font-body text-body-sm text-text-secondary">Henüz belirlenmedi</span>') +
+                  '</div>'
+                : '';
+
+            const colBodyClass = isFinalRound
+                ? 'flex-1 flex flex-col justify-center gap-md py-lg'
+                : (rIdx > 0 ? 'flex-1 flex flex-col justify-around gap-xl py-lg' : 'flex flex-col gap-md');
+
+            return '<div class="flex flex-col gap-md">' +
+                '  <div class="pb-xs border-b border-border-hairline flex items-center justify-between">' +
+                '    <span class="font-label text-label-sm uppercase tracking-wider text-text-secondary">' + ZugApi.escapeHtml(round.turEtiketi) + '</span>' +
+                '    ' + rightBadge +
+                '  </div>' +
+                '  <div class="' + colBodyClass + '">' + cardsHtml + championCard + '</div>' +
+                '</div>';
+        }).join('');
+
+        container.innerHTML = '<div class="grid ' + gridColsClass + ' gap-xl items-stretch">' + columnsHtml + '</div>';
+    }
+
+    async function loadTournamentData(tournament) {
+        currentTournament = tournament;
+        bracketData = null;
+
+        if (!tournament) {
+            renderBracket();
+            ZugApi.renderPlayerStrip('player-next-match-strip', ZugApi.getCurrentUser(), null, 0, [], onAuthChange);
+            return;
+        }
+
+        if (tournament.turnuvaTipi !== 'ELEME') {
+            renderBracket();
+            ZugApi.renderPlayerStrip('player-next-match-strip', ZugApi.getCurrentUser(), tournament, tournament.mevcutTurNo, [], onAuthChange);
+            return;
+        }
+
+        try {
+            bracketData = await ZugApi.api.tournaments.getBracket(tournament.turnuvaId);
+            renderBracket();
+
+            // Strip icin aktif tur maclarini topla
+            const allMatches = [];
+            let liveRoundNo = 0;
+            (bracketData.turlar || []).forEach(function (r) {
+                if (r.durum === 'OYNANIYOR') liveRoundNo = r.turNo;
+                (r.maclar || []).forEach(function (m) { allMatches.push(m); });
+            });
+            const activeMatches = allMatches.filter(function (m) {
+                return m.onayDurumu !== 'ONAYLANDI' && m.beyazOyuncuId && m.siyahOyuncuId;
+            });
+            ZugApi.renderPlayerStrip(
+                'player-next-match-strip',
+                ZugApi.getCurrentUser(),
+                tournament,
+                liveRoundNo || tournament.mevcutTurNo,
+                activeMatches.length > 0 ? activeMatches : allMatches,
+                onAuthChange
+            );
+        } catch (err) {
+            ZugApi.showApiError(err, 'Eleme ağacı yüklenemedi');
+        }
+    }
+
+    async function refreshAll() {
+        ZugApi.bindHeaderAuth('header-user-label', 'header-auth-action', onAuthChange);
+        try {
+            allTournaments = await ZugApi.api.tournaments.list();
+            function onSelectTournament(chosen) {
+                ZugApi.setupTournamentDropdown(allTournaments, chosen.turnuvaId, onSelectTournament);
+                loadTournamentData(chosen);
+            }
+            const active = ZugApi.setupTournamentDropdown(allTournaments, ZugApi.getSelectedTournamentId(), onSelectTournament);
+            await loadTournamentData(active);
+        } catch (err) {
+            ZugApi.showApiError(err, 'Turnuvalar yüklenemedi');
+        }
+    }
+
+    function onAuthChange() {
+        ZugApi.bindHeaderAuth('header-user-label', 'header-auth-action', onAuthChange);
+        renderBracket();
+        loadTournamentData(currentTournament);
+    }
+
+    refreshAll();
+})();
+</script>
+</body>
+</html>

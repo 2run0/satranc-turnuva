@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş — ZUG</title>
+    <link rel="icon" type="image/svg+xml" href="assets/zug-icon.svg">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#161512',
+        'header-surface': '#1B1A17',
+        'elevated-surface': '#21201D',
+        'strip-surface': '#262420',
+        'row-tint': '#292722',
+        'border-hairline': '#2E2D29',
+        'border-strip': '#38352F',
+        'text-primary': '#ECEAE4',
+        'text-secondary': '#9B978E',
+        'gold-accent': '#C8A252',
+        'olive-live': '#7FA650',
+        'amber-pending': '#D49B42',
+        'dark-primary': '#C8A252',
+        'dark-on-primary': '#161512',
+      },
+      borderRadius: { 'none': '0px', 'sm': '2px', 'DEFAULT': '4px' },
+      fontFamily: {
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+    },
+  },
+};
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <style>
+        .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+        .chessboard-watermark {
+          background-image: conic-gradient(
+            rgba(236, 234, 228, 0.035) 90deg,
+            transparent 90deg 180deg,
+            rgba(236, 234, 228, 0.035) 180deg 270deg,
+            transparent 270deg
+          );
+          background-size: 160px 160px;
+          background-position: top center;
+          -webkit-mask-image: radial-gradient(ellipse 115% 75% at 50% 0%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0) 85%);
+          mask-image: radial-gradient(ellipse 115% 75% at 50% 0%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0) 85%);
+        }
+    </style>
+</head>
+<body class="bg-canvas text-text-primary font-body antialiased min-h-screen flex items-center justify-center p-6">
+
+<div aria-hidden="true" class="chessboard-watermark pointer-events-none fixed inset-0 z-0"></div>
+
+<div class="relative z-10 w-full max-w-md bg-elevated-surface border border-border-strip rounded p-8 flex flex-col gap-6">
+    <div class="flex flex-col items-center gap-3 pb-4 border-b border-border-hairline">
+        <a href="index.html">
+            <img src="assets/zug-logo.svg" alt="ZUG" class="h-9 w-auto">
+        </a>
+        <p class="text-sm text-text-secondary text-center">Satranç Turnuva, Eşleştirme ve Salon Yönetim Sistemi</p>
+    </div>
+
+    <form id="login-page-form" class="flex flex-col gap-4">
+        <div>
+            <label for="login-username" class="block text-xs font-semibold uppercase tracking-wider text-text-secondary mb-1">Kullanıcı Adı</label>
+            <input id="login-username" type="text" required placeholder="ör. admin, hakem, kerem_k" class="w-full px-3 py-2 rounded border border-border-hairline bg-canvas text-text-primary text-sm focus:outline-none focus:border-gold-accent">
+        </div>
+        <div>
+            <label for="login-password" class="block text-xs font-semibold uppercase tracking-wider text-text-secondary mb-1">Şifre</label>
+            <input id="login-password" type="password" required placeholder="Demo şifre: 1234" class="w-full px-3 py-2 rounded border border-border-hairline bg-canvas text-text-primary text-sm focus:outline-none focus:border-gold-accent">
+        </div>
+        <button type="submit" class="mt-1 w-full py-2.5 rounded bg-dark-primary text-dark-on-primary font-semibold text-sm hover:opacity-90 transition-opacity">Giriş Yap</button>
+    </form>
+
+    <div class="border-t border-border-hairline pt-5 flex flex-col gap-3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-text-secondary">Tek Tıkla Demo Girişi (Şifre: 1234)</span>
+        <div class="grid grid-cols-1 gap-2">
+            <button type="button" data-demo="ADMIN" data-redirect="admin.html" class="demo-login-btn px-3 py-2 rounded border border-border-strip bg-header-surface hover:bg-row-tint flex items-center justify-between text-sm transition-colors">
+                <span class="font-medium text-text-primary">Yönetici (admin)</span>
+                <span class="font-mono text-xs text-gold-accent">BAS_HAKEM → Yönetim</span>
+            </button>
+            <button type="button" data-demo="HAKEM" data-redirect="hakem.html" class="demo-login-btn px-3 py-2 rounded border border-border-strip bg-header-surface hover:bg-row-tint flex items-center justify-between text-sm transition-colors">
+                <span class="font-medium text-text-primary">Baş Hakem (hakem)</span>
+                <span class="font-mono text-xs text-olive-live">BAS_HAKEM → Hakem</span>
+            </button>
+            <button type="button" data-demo="OYUNCU" data-redirect="index.html" class="demo-login-btn px-3 py-2 rounded border border-border-strip bg-header-surface hover:bg-row-tint flex items-center justify-between text-sm transition-colors">
+                <span class="font-medium text-text-primary">Oyuncu (kerem_k)</span>
+                <span class="font-mono text-xs text-text-secondary">OYUNCU → Ana Ekran</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="text-center">
+        <a href="index.html" class="text-xs text-text-secondary hover:text-gold-accent transition-colors">Giriş yapmadan canlı turnuvayı görüntüle →</a>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script>
+(function () {
+    'use strict';
+
+    document.getElementById('login-page-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const username = document.getElementById('login-username').value.trim();
+        const password = document.getElementById('login-password').value;
+        try {
+            const user = await ZugApi.api.auth.login(username, password);
+            ZugApi.setCurrentUser(user);
+            ZugApi.showToast('Hoş geldiniz, ' + user.adSoyad, 'success');
+            if (user.kullaniciAdi === 'admin') {
+                window.location.href = 'admin.html';
+            } else if (user.rol === 'BAS_HAKEM') {
+                window.location.href = 'hakem.html';
+            } else {
+                window.location.href = 'index.html';
+            }
+        } catch (err) {
+            ZugApi.showApiError(err);
+        }
+    });
+
+    document.querySelectorAll('.demo-login-btn').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+            const roleKey = btn.getAttribute('data-demo');
+            const target = btn.getAttribute('data-redirect') || 'index.html';
+            try {
+                const user = await ZugApi.demoLogin(roleKey);
+                ZugApi.showToast('Demo girişi: ' + user.adSoyad, 'success');
+                window.location.href = target;
+            } catch (err) {
+                ZugApi.showApiError(err);
+            }
+        });
+    });
+})();
+</script>
+</body>
+</html>

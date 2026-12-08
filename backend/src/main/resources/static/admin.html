@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yönetici Paneli — ZUG</title>
+    <link rel="icon" type="image/svg+xml" href="assets/zug-icon.svg">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#161512',
+        'header-surface': '#1B1A17',
+        'elevated-surface': '#21201D',
+        'strip-surface': '#262420',
+        'row-tint': '#292722',
+        'border-hairline': '#2E2D29',
+        'border-strip': '#38352F',
+        'text-primary': '#ECEAE4',
+        'text-secondary': '#9B978E',
+        'gold-accent': '#C8A252',
+        'olive-live': '#7FA650',
+        'amber-pending': '#D49B42',
+        'dark-primary': '#C8A252',
+        'dark-on-primary': '#161512',
+      },
+      borderRadius: { 'none': '0px', 'sm': '2px', 'DEFAULT': '4px' },
+      spacing: { 'xs': '4px', 'sm': '8px', 'md': '12px', 'lg': '16px', 'xl': '24px', '2xl': '32px' },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: { 'state-change': '120ms' },
+      transitionTimingFunction: { 'state-change': 'ease-out' },
+    },
+  },
+};
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <style>
+        .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+        .chessboard-watermark {
+          background-image: conic-gradient(
+            rgba(236, 234, 228, 0.035) 90deg,
+            transparent 90deg 180deg,
+            rgba(236, 234, 228, 0.035) 180deg 270deg,
+            transparent 270deg
+          );
+          background-size: 160px 160px;
+          background-position: top center;
+          -webkit-mask-image: radial-gradient(ellipse 115% 75% at 50% 0%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0) 85%);
+          mask-image: radial-gradient(ellipse 115% 75% at 50% 0%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0) 85%);
+        }
+    </style>
+</head>
+<body class="bg-canvas text-text-primary font-body antialiased">
+
+<div class="relative min-h-screen flex">
+    <div aria-hidden="true" class="chessboard-watermark pointer-events-none absolute inset-0 z-0"></div>
+
+    <!-- Left Sidebar -->
+    <aside class="relative z-20 w-60 shrink-0 min-h-screen bg-header-surface border-r border-border-hairline flex flex-col justify-between">
+        <div>
+            <div class="px-lg py-lg border-b border-border-hairline flex items-center">
+                <a href="index.html" class="flex items-center shrink-0 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent">
+                    <img src="assets/zug-logo.svg" alt="ZUG" class="h-7 w-auto">
+                </a>
+            </div>
+
+            <nav aria-label="Yönetici menüsü" class="py-md flex flex-col gap-xs">
+                <button type="button" data-section="overview" class="sidebar-nav-btn text-left px-lg py-sm bg-row-tint text-text-primary font-label text-label-lg transition-colors" style="border-left: 3px solid #C8A252;">Genel Bakış</button>
+                <button type="button" data-section="participants" class="sidebar-nav-btn text-left px-lg py-sm text-text-secondary hover:text-text-primary hover:bg-row-tint font-label text-label-lg transition-colors">Turnuva Katılımcıları</button>
+                <button type="button" data-section="zones" class="sidebar-nav-btn text-left px-lg py-sm text-text-secondary hover:text-text-primary hover:bg-row-tint font-label text-label-lg transition-colors">Salon &amp; Masalar</button>
+                <button type="button" data-section="players" class="sidebar-nav-btn text-left px-lg py-sm text-text-secondary hover:text-text-primary hover:bg-row-tint font-label text-label-lg transition-colors">Oyuncular &amp; Roller</button>
+                <a href="hakem.html" class="px-lg py-sm text-text-secondary hover:text-text-primary hover:bg-row-tint font-label text-label-lg transition-colors">Hakem Paneli</a>
+                <a href="eleme-agaci.html" class="px-lg py-sm text-text-secondary hover:text-text-primary hover:bg-row-tint font-label text-label-lg transition-colors">Eleme Ağacı</a>
+            </nav>
+        </div>
+
+        <div class="px-lg py-md border-t border-border-hairline flex flex-col gap-xs">
+            <span id="sidebar-user-label" class="font-body text-body-sm text-text-primary truncate cursor-pointer hover:text-gold-accent">Misafir</span>
+            <div class="flex items-center justify-between gap-sm">
+                <a href="index.html" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors">Ana Ekran</a>
+                <a id="sidebar-auth-action" href="login.html" class="font-body text-body-sm text-gold-accent hover:underline">Giriş</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="relative z-10 flex-1 min-w-0 px-xl py-xl flex flex-col gap-xl">
+
+        <!-- Header Row -->
+        <header class="flex flex-wrap items-center justify-between gap-lg">
+            <div>
+                <h1 id="page-title" class="font-headline text-headline-lg text-text-primary">Turnuva Yönetimi</h1>
+                <p id="page-subtitle" class="font-body text-body-sm text-text-secondary mt-xs">Canlı veritabanı verileriyle turnuva, katılımcı ve salon kontrolü</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-md">
+                <button id="btn-primary-round-action" type="button" class="px-lg py-sm rounded border border-border-strip bg-elevated-surface text-text-primary font-label text-label-lg hover:bg-row-tint transition-colors">
+                    Sonraki Turu Başlat
+                </button>
+                <button id="btn-open-new-tournament" type="button" class="px-lg py-sm rounded bg-dark-primary text-dark-on-primary font-title text-title-md hover:opacity-90 transition-opacity">
+                    + Yeni Turnuva
+                </button>
+            </div>
+        </header>
+
+        <!-- KPI Strip -->
+        <section aria-label="Turnuva özet metrikleri">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+                <div class="h-full bg-elevated-surface border border-border-hairline rounded p-lg flex flex-col justify-between gap-xs">
+                    <span class="font-label text-label-sm uppercase tracking-wider text-text-secondary">TOPLAM TURNUVA</span>
+                    <span id="kpi-tournaments" class="font-headline text-headline-lg text-text-primary tabular-nums">—</span>
+                    <span id="kpi-tournaments-sub" class="font-body text-body-sm text-text-secondary">—</span>
+                </div>
+
+                <div class="h-full bg-elevated-surface border border-border-hairline rounded p-lg flex flex-col justify-between gap-xs">
+                    <span class="font-label text-label-sm uppercase tracking-wider text-text-secondary">KATILIMCILAR</span>
+                    <span id="kpi-participants" class="font-headline text-headline-lg text-text-primary tabular-nums">—</span>
+                    <span id="kpi-participants-sub" class="font-body text-body-sm text-text-secondary tabular-nums">—</span>
+                </div>
+
+                <div class="h-full bg-elevated-surface border border-border-hairline rounded p-lg flex flex-col justify-between gap-xs">
+                    <span class="font-label text-label-sm uppercase tracking-wider text-text-secondary">MÜSAİT MASA</span>
+                    <span id="kpi-boards" class="font-headline text-headline-lg text-text-primary tabular-nums">—</span>
+                    <span id="kpi-boards-sub" class="font-body text-body-sm text-text-secondary">—</span>
+                </div>
+
+                <div class="h-full bg-elevated-surface border border-border-hairline rounded p-lg flex flex-col justify-between gap-xs">
+                    <span class="font-label text-label-sm uppercase tracking-wider text-text-secondary">ONAY BEKLEYEN</span>
+                    <span id="kpi-pending" class="font-headline text-headline-lg text-amber-pending tabular-nums">—</span>
+                    <span class="font-body text-body-sm text-text-secondary">Hakem onayı bekliyor</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: Overview (Tournaments + Round Control + Live Board Grid) -->
+        <section id="section-overview" class="admin-section grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+            <!-- Left Card: Active Tournament & Tournaments Table -->
+            <div class="lg:col-span-8 h-full bg-elevated-surface border border-border-hairline rounded p-lg flex flex-col gap-lg">
+                <div class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-border-hairline">
+                    <div>
+                        <span class="font-label text-label-sm uppercase tracking-wider text-text-secondary block mb-xs">SEÇİLİ TURNUVA &amp; TUR KONTROLÜ</span>
+                        <h2 id="active-tournament-title" class="font-headline text-headline-md text-text-primary">—</h2>
+                    </div>
+                    <div class="flex items-center gap-sm">
+                        <span id="active-tournament-type-badge" class="px-sm py-xs rounded border border-border-strip bg-header-surface font-label text-label-sm uppercase tracking-wider text-text-secondary">—</span>
+                        <select id="active-tournament-status-select" aria-label="Turnuva durumu" class="px-sm py-xs rounded border border-border-strip bg-header-surface text-text-primary font-label text-label-sm focus:outline-none focus:border-gold-accent cursor-pointer">
+                            <option value="HAZIRLIK">HAZIRLIK</option>
+                            <option value="DEVAM">DEVAM</option>
+                            <option value="BITTI">BITTI</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Dynamic Round Stepper -->
+                <div id="round-stepper" class="grid grid-cols-5 gap-sm" role="list" aria-label="Tur ilerleyişi"></div>
+
+                <!-- Dense Tournaments Table -->
+                <div class="border border-border-hairline rounded overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-header-surface border-b border-border-hairline">
+                        <tr>
+                            <th scope="col" class="py-sm px-md font-label text-label-sm uppercase tracking-wider text-text-secondary">TURNUVA ADI</th>
+                            <th scope="col" class="py-sm px-md font-label text-label-sm uppercase tracking-wider text-text-secondary">TİP</th>
+                            <th scope="col" class="py-sm px-md font-label text-label-sm uppercase tracking-wider text-text-secondary">KATILIMCI</th>
+                            <th scope="col" class="py-sm px-md font-label text-label-sm uppercase tracking-wider text-text-secondary">TUR</th>
+                            <th scope="col" class="py-sm px-md font-label text-label-sm uppercase tracking-wider text-text-secondary">DURUM</th>
+                            <th scope="col" class="py-sm px-md font-label text-label-sm uppercase tracking-wider text-text-secondary text-right">İŞLEM</th>
+                        </tr>
+                        </thead>
+                        <tbody id="tournaments-tbody" class="divide-y divide-border-hairline"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Right Card: Live Hall Zones & Boards -->
+            <div class="lg:col-span-4 h-full bg-elevated-surface border border-border-hairline rounded p-lg flex flex-col gap-lg">
+                <div class="flex items-center justify-between gap-sm pb-md border-b border-border-hairline">
+                    <h2 class="font-title text-title-md text-text-primary">Salon Bölgeleri &amp; Masalar</h2>
+                    <button type="button" id="btn-open-zone-modal" class="font-body text-body-sm text-gold-accent hover:underline shrink-0">+ Bölge / Masa Ekle</button>
+                </div>
+
+                <div id="zones-map-container" class="flex flex-col gap-lg"></div>
+
+                <!-- Legend -->
+                <div id="zones-legend" class="pt-md border-t border-border-hairline flex flex-wrap items-center gap-lg mt-auto"></div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Tournament Participants Management -->
+        <section id="section-participants" hidden class="admin-section bg-elevated-surface border border-border-hairline rounded p-lg flex flex-col gap-lg">
+            <div class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-border-hairline">
+                <div>
+                    <span class="font-label text-label-sm uppercase tracking-wider text-text-secondary block mb-xs">SEÇİLİ TURNUVA KATILIMCILARI</span>
+                    <h2 id="participants-tournament-name" class="font-headline text-headline-md text-text-primary">—</h2>
+                </div>
+
+                <form id="add-participant-form" class="flex flex-wrap items-center gap-sm">
+                    <select id="participant-user-select" required class="px-md py-xs rounded border border-border-hairline bg-canvas text-text-primary font-body text-body-sm focus:outline-none focus:border-gold-accent">
+                        <option value="">Oyuncu seçin...</option>
+                    </select>
+                    <input id="participant-seed-elo" type="number" min="0" placeholder="Başlangıç ELO (ops.)" class="w-40 px-md py-xs rounded border border-border-hairline bg-canvas text-text-primary font-mono text-mono-sm focus:outline-none focus:border-gold-accent">
+                    <button type="submit" class="px-md py-xs rounded bg-dark-primary text-dark-on-primary font-title text-title-md hover:opacity-90">+ Turnuvaya Ekle</button>
+                </form>
+            </div>
+
+            <div class="border border-border-hairline rounded overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-header-surface border-b border-border-hairline">
+                    <tr>
+                        <th class="py-sm px-md font-label text-label-sm uppercase tracking-wider text-text-secondary">OYUNCU</th>
+                        <th class="py-sm px-md font-label text-label-sm uppercase tracking-wider text-text-secondary">KULLANICI ADI</th>
+                        <th class="py-sm px-md font-label text-label-sm uppercase tracking-wider text-text-secondary text-right">BAŞLANGIÇ ELO</th>
+                        <th class="py-sm px-md font-label text-label-sm uppercase tracking-wider text-text-secondary text-right">GÜNCEL ELO</th>
+                        <th class="py-sm px-md font-label text-label-sm uppercase tracking-wider text-text-secondary text-center">DURUM</th>
+                        <th class="py-sm px-md font-label text-label-sm uppercase tracking-wider text-text-secondary text-right">İŞLEM</th>
+                    </tr>
+                    </thead>
+                    <tbody id="participants-tbody" class="divide-y divide-border-hairline"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Full Zones & Boards Management -->
+        <section id="section-zones" hidden class="admin-section bg-elevated-surface border border-border-hairline rounded p-lg flex flex-col gap-lg">
+            <div class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-border-hairline">
+                <div>
+                    <span class="font-label text-label-sm uppercase tracking-wider text-text-secondary block mb-xs">SALON KAPASİTESİ</span>
+                    <h2 class="font-headline text-headline-md text-text-primary">Salon Bölgeleri &amp; Canlı Masa Haritası</h2>
+                </div>
+                <button type="button" id="btn-open-zone-modal-2" class="px-md py-xs rounded bg-dark-primary text-dark-on-primary font-title text-title-md hover:opacity-90">+ Bölge / Masa Ekle</button>
+            </div>
+            <div id="zones-full-container" class="grid grid-cols-1 md:grid-cols-2 gap-lg"></div>
+        </section>
+
+        <!-- SECTION 4: Users / Players Directory & Registration -->
+        <section id="section-players" hidden class="admin-section bg-elevated-surface border border-border-hairline rounded p-lg flex flex-col gap-lg">
+            <div class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-border-hairline">
+                <div>
+                    <span class="font-label text-label-sm uppercase tracking-wider text-text-secondary block mb-xs">SİSTEM KULLANICILARI</span>
+                    <h2 class="font-headline text-headline-md text-text-primary">Oyuncular &amp; Roller</h2>
+                </div>
+                <div class="flex items-center gap-sm">
+                    <select id="players-role-filter" class="px-md py-xs rounded border border-border-hairline bg-canvas text-text-primary font-body text-body-sm focus:outline-none focus:border-gold-accent">
+                        <option value="">Tüm Roller</option>
+                        <option value="OYUNCU">OYUNCU</option>
+                        <option value="BAS_HAKEM">BAS_HAKEM</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Inline Add Player Form -->
+            <form id="create-player-form" class="bg-header-surface border border-border-hairline rounded p-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-sm items-end">
+                <div>
+                    <label class="block font-label text-label-sm text-text-secondary mb-1">Kullanıcı Adı</label>
+                    <input id="new-player-username" type="text" required maxlength="30" placeholder="ör. mert_y" class="w-full px-sm py-xs rounded border border-border-hairline bg-canvas text-text-primary font-body text-body-sm focus:outline-none focus:border-gold-accent">
+                </div>
+                <div>
+                    <label class="block font-label text-label-sm text-text-secondary mb-1">Ad Soyad</label>
+                    <input id="new-player-fullname" type="text" required maxlength="80" placeholder="Mert Yıldız" class="w-full px-sm py-xs rounded border border-border-hairline bg-canvas text-text-primary font-body text-body-sm focus:outline-none focus:border-gold-accent">
+                </div>
+                <div>
+                    <label class="block font-label text-label-sm text-text-secondary mb-1">Şifre</label>
+                    <input id="new-player-password" type="password" required minlength="4" value="1234" class="w-full px-sm py-xs rounded border border-border-hairline bg-canvas text-text-primary font-body text-body-sm focus:outline-none focus:border-gold-accent">
+                </div>
+                <div>
+                    <label class="block font-label text-label-sm text-text-secondary mb-1">Rol</label>
+                    <select id="new-player-role" class="w-full px-sm py-xs rounded border border-border-hairline bg-canvas text-text-primary font-body text-body-sm focus:outline-none focus:border-gold-accent">
+                        <option value="OYUNCU">OYUNCU</option>
+                        <option value="BAS_HAKEM">BAS_HAKEM</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-label text-label-sm text-text-secondary mb-1">ELO</label>
+                    <input id="new-player-elo" type="number" min="0" value="1500" class="w-full px-sm py-xs rounded border border-border-hairline bg-canvas text-text-primary font-mono text-mono-sm focus:outline-none focus:border-gold-accent">
+                </div>
+                <button type="submit" class="px-md py-xs rounded bg-dark-primary text-dark-on-primary font-title text-title-md hover:opacity-90 h-9">+ Kullanıcı Ekle</button>
+            </form>
+
+            <div class="border border-border-hairline rounded overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-header-surface border-b border-border-hairline">
+                    <tr>
+                        <th class="py-sm px-md font-label text-label-sm uppercase tracking-wider text-text-secondary">ID</th>
+                        <th class="py-sm px-md font-label text-label-sm uppercase tracking-wider text-text-secondary">AD SOYAD</th>
+                        <th class="py-sm px-md font-label text-label-sm uppercase tracking-wider text-text-secondary">KULLANICI ADI</th>
+                        <th class="py-sm px-md font-label text-label-sm uppercase tracking-wider text-text-secondary">ROL</th>
+                        <th class="py-sm px-md font-label text-label-sm uppercase tracking-wider text-text-secondary text-right">ELO PUANI</th>
+                    </tr>
+                    </thead>
+                    <tbody id="players-tbody" class="divide-y divide-border-hairline"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Modal: + Yeni Turnuva -->
+<div id="modal-new-tournament" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="bg-elevated-surface border border-border-strip rounded w-full max-w-md p-6 flex flex-col gap-5">
+        <div class="flex items-center justify-between border-b border-border-hairline pb-3">
+            <h2 class="font-headline text-headline-md text-text-primary">Yeni Turnuva Oluştur</h2>
+            <button type="button" data-close-modal="modal-new-tournament" class="text-text-secondary hover:text-text-primary text-lg leading-none">&times;</button>
+        </div>
+        <form id="form-new-tournament" class="flex flex-col gap-4">
+            <div>
+                <label class="block font-label text-label-sm uppercase tracking-wider text-text-secondary mb-1">Turnuva Adı</label>
+                <input id="input-tournament-name" type="text" required maxlength="100" placeholder="ör. ZUG Kış Kupası 2026" class="w-full px-3 py-2 rounded border border-border-hairline bg-canvas text-text-primary font-body text-body-sm focus:outline-none focus:border-gold-accent">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block font-label text-label-sm uppercase tracking-wider text-text-secondary mb-1">Format</label>
+                    <select id="input-tournament-type" class="w-full px-3 py-2 rounded border border-border-hairline bg-canvas text-text-primary font-body text-body-sm focus:outline-none focus:border-gold-accent">
+                        <option value="ISVICRE">İsviçre (ISVICRE)</option>
+                        <option value="ELEME">Tekli Eleme (ELEME)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-label text-label-sm uppercase tracking-wider text-text-secondary mb-1">Toplam Tur</label>
+                    <input id="input-tournament-rounds" type="number" required min="1" max="20" value="5" class="w-full px-3 py-2 rounded border border-border-hairline bg-canvas text-text-primary font-mono text-mono-sm focus:outline-none focus:border-gold-accent">
+                </div>
+            </div>
+            <div class="flex justify-end gap-sm pt-2">
+                <button type="button" data-close-modal="modal-new-tournament" class="px-md py-xs rounded border border-border-strip text-text-secondary hover:text-text-primary">İptal</button>
+                <button type="submit" class="px-lg py-xs rounded bg-dark-primary text-dark-on-primary font-title text-title-md hover:opacity-90">Oluştur</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal: + Bölge / Masa Ekle -->
+<div id="modal-zone-board" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="bg-elevated-surface border border-border-strip rounded w-full max-w-md p-6 flex flex-col gap-5">
+        <div class="flex items-center justify-between border-b border-border-hairline pb-3">
+            <h2 class="font-headline text-headline-md text-text-primary">Bölge &amp; Masa Ekle</h2>
+            <button type="button" data-close-modal="modal-zone-board" class="text-text-secondary hover:text-text-primary text-lg leading-none">&times;</button>
+        </div>
+
+        <form id="form-new-zone" class="flex flex-col gap-3 pb-4 border-b border-border-hairline">
+            <span class="font-label text-label-sm uppercase tracking-wider text-gold-accent">Yeni Salon Bölgesi</span>
+            <input id="input-zone-name" type="text" required maxlength="50" placeholder="Bölge adı (ör. C Bölgesi)" class="w-full px-3 py-2 rounded border border-border-hairline bg-canvas text-text-primary font-body text-body-sm focus:outline-none focus:border-gold-accent">
+            <input id="input-zone-desc" type="text" maxlength="200" placeholder="Açıklama (opsiyonel)" class="w-full px-3 py-2 rounded border border-border-hairline bg-canvas text-text-primary font-body text-body-sm focus:outline-none focus:border-gold-accent">
+            <div class="flex items-center gap-sm">
+                <input id="input-zone-board-count" type="number" min="0" max="200" value="6" placeholder="Masa sayısı" class="w-36 px-3 py-2 rounded border border-border-hairline bg-canvas text-text-primary font-mono text-mono-sm focus:outline-none focus:border-gold-accent">
+                <button type="submit" class="flex-1 py-2 rounded bg-dark-primary text-dark-on-primary font-title text-title-md hover:opacity-90">Bölge Oluştur</button>
+            </div>
+        </form>
+
+        <form id="form-add-board" class="flex flex-col gap-3">
+            <span class="font-label text-label-sm uppercase tracking-wider text-gold-accent">Mevcut Bölgeye Masa Ekle</span>
+            <select id="select-board-zone" required class="w-full px-3 py-2 rounded border border-border-hairline bg-canvas text-text-primary font-body text-body-sm focus:outline-none focus:border-gold-accent"></select>
+            <div class="flex items-center gap-sm">
+                <input id="input-board-no" type="number" min="1" placeholder="Masa No (boş = otomatik)" class="flex-1 px-3 py-2 rounded border border-border-hairline bg-canvas text-text-primary font-mono text-mono-sm focus:outline-none focus:border-gold-accent">
+                <button type="submit" class="px-lg py-2 rounded border border-border-strip bg-header-surface text-text-primary font-label text-label-md hover:bg-row-tint">+ Masa Ekle</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script>
+(function () {
+    'use strict';
+
+    let tournaments = [];
+    let selectedTournament = null;
+    let selectedDetail = null;
+    let selectedRounds = [];
+    let selectedParticipants = [];
+    let pendingMatches = [];
+    let zones = [];
+    let allUsers = [];
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            closeModal(btn.getAttribute('data-close-modal'));
+        });
+    });
+
+    // Sidebar Navigation
+    document.querySelectorAll('.sidebar-nav-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const target = btn.getAttribute('data-section');
+            document.querySelectorAll('.sidebar-nav-btn').forEach(function (b) {
+                const isActive = b === btn;
+                b.classList.toggle('bg-row-tint', isActive);
+                b.classList.toggle('text-text-primary', isActive);
+                b.classList.toggle('text-text-secondary', !isActive);
+                b.style.borderLeft = isActive ? '3px solid #C8A252' : '';
+            });
+            document.querySelectorAll('.admin-section').forEach(function (sec) {
+                if (sec.id === 'section-' + target) {
+                    sec.removeAttribute('hidden');
+                } else {
+                    sec.setAttribute('hidden', '');
+                }
+            });
+        });
+    });
+
+    function renderKpis() {
+        const liveCount = tournaments.filter(function (t) { return t.durum === 'DEVAM'; }).length;
+        document.getElementById('kpi-tournaments').textContent = tournaments.length;
+        document.getElementById('kpi-tournaments-sub').textContent = liveCount + ' Aktif · ' + (selectedTournament ? ZugApi.formatTournamentType(selectedTournament.turnuvaTipi) : '—');
+
+        if (selectedDetail) {
+            const withdrawn = selectedDetail.toplamKatilimciSayisi - selectedDetail.aktifKatilimciSayisi;
+            document.getElementById('kpi-participants').textContent = selectedDetail.toplamKatilimciSayisi;
+            document.getElementById('kpi-participants-sub').textContent = selectedDetail.aktifKatilimciSayisi + ' Aktif · ' + withdrawn + ' Çekildi';
+            document.getElementById('kpi-boards').textContent = selectedDetail.musaitMasaSayisi + ' / ' + selectedDetail.toplamMasaSayisi;
+            document.getElementById('kpi-boards-sub').textContent = zones.length + ' Salon Bölgesi (' + selectedDetail.doluMasaSayisi + ' Dolu)';
+        } else {
+            document.getElementById('kpi-participants').textContent = '0';
+            document.getElementById('kpi-participants-sub').textContent = 'Seçili turnuva yok';
+            const totalB = zones.reduce(function (acc, z) { return acc + z.toplamMasa; }, 0);
+            const availB = zones.reduce(function (acc, z) { return acc + z.musaitMasa; }, 0);
+            document.getElementById('kpi-boards').textContent = availB + ' / ' + totalB;
+            document.getElementById('kpi-boards-sub').textContent = zones.length + ' Salon Bölgesi';
+        }
+
+        const realPending = pendingMatches.filter(function (m) { return !m.bay && m.beyazOyuncuId && m.siyahOyuncuId; });
+        document.getElementById('kpi-pending').textContent = realPending.length;
+    }
+
+    function renderPrimaryActionBtn() {
+        const btn = document.getElementById('btn-primary-round-action');
+        if (!selectedTournament) {
+            btn.textContent = 'Önce Turnuva Seçin';
+            btn.disabled = true;
+            btn.onclick = null;
+            return;
+        }
+        btn.disabled = false;
+
+        if (selectedTournament.turnuvaTipi === 'ELEME') {
+            if (selectedTournament.durum === 'HAZIRLIK' && selectedRounds.length === 0) {
+                btn.textContent = 'Eleme Ağacını Oluştur';
+                btn.onclick = async function () {
+                    btn.disabled = true;
+                    try {
+                        await ZugApi.api.tournaments.generateBracket(selectedTournament.turnuvaId);
+                        ZugApi.showToast('Eleme ağacı ve 1. tur masaları oluşturuldu.', 'success');
+                        await refreshAll();
+                    } catch (err) {
+                        ZugApi.showApiError(err, 'Eleme ağacı oluşturulamadı');
+                        btn.disabled = false;
+                    }
+                };
+            } else {
+                btn.textContent = 'Eleme Ağacını Gör';
+                btn.onclick = function () {
+                    window.location.href = 'eleme-agaci.html?turnuvaId=' + selectedTournament.turnuvaId;
+                };
+            }
+            return;
+        }
+
+        btn.textContent = selectedRounds.length === 0 ? '1. Turu Başlat' : 'Sonraki Turu Başlat';
+        btn.onclick = async function () {
+            btn.disabled = true;
+            try {
+                const res = await ZugApi.api.tournaments.startNextRound(selectedTournament.turnuvaId);
+                ZugApi.showToast('Tur ' + res.turNo + ' başlatıldı (' + res.maclar.length + ' maç oluşturuldu).', 'success');
+                await refreshAll();
+            } catch (err) {
+                ZugApi.showApiError(err, 'Yeni tur başlatılamadı');
+                btn.disabled = false;
+            }
+        };
+    }
+
+    function renderActiveTournamentCard() {
+        const titleEl = document.getElementById('active-tournament-title');
+        const badgeEl = document.getElementById('active-tournament-type-badge');
+        const statusSel = document.getElementById('active-tournament-status-select');
+        const stepper = document.getElementById('round-stepper');
+
+        if (!selectedTournament) {
+            titleEl.textContent = 'Henüz turnuva oluşturulmamış';
+            badgeEl.textContent = '—';
+            stepper.innerHTML = '';
+            return;
+        }
+
+        titleEl.textContent = selectedTournament.turnuvaAdi;
+        badgeEl.textContent = ZugApi.formatTournamentType(selectedTournament.turnuvaTipi).toUpperCase();
+        statusSel.value = selectedTournament.durum;
+
+        const total = Math.max(1, selectedTournament.toplamTurSayisi || 1);
+        const roundsByNo = {};
+        selectedRounds.forEach(function (r) { roundsByNo[r.turNo] = r; });
+
+        const cols = Math.min(total, 6);
+        stepper.className = 'grid gap-sm ' + (cols <= 3 ? 'grid-cols-' + cols : (cols === 4 ? 'grid-cols-4' : 'grid-cols-5'));
+
+        let html = '';
+        for (let i = 1; i <= total; i++) {
+            const r = roundsByNo[i];
+            if (r && r.durum === 'TAMAMLANDI') {
+                html += '<div role="listitem" class="px-md py-sm rounded border border-border-hairline bg-header-surface flex items-center justify-between gap-xs">' +
+                    '<span class="font-mono text-mono-sm text-text-secondary tabular-nums">Tur ' + i + '</span>' +
+                    '<span class="font-label text-label-sm text-olive-live">✓</span></div>';
+            } else if (r && r.durum === 'OYNANIYOR') {
+                html += '<div role="listitem" class="px-md py-sm rounded border border-gold-accent bg-row-tint flex items-center justify-between gap-xs">' +
+                    '<span class="font-mono text-mono-sm text-gold-accent tabular-nums">Tur ' + i + '</span>' +
+                    '<span class="font-label text-label-sm text-gold-accent">Aktif</span></div>';
+            } else {
+                html += '<div role="listitem" class="px-md py-sm rounded border border-border-hairline bg-canvas flex items-center justify-between gap-xs">' +
+                    '<span class="font-mono text-mono-sm text-text-secondary tabular-nums">Tur ' + i + '</span></div>';
+            }
+        }
+        stepper.innerHTML = html;
+    }
+
+    function renderTournamentsTable() {
+        const tbody = document.getElementById('tournaments-tbody');
+        if (tournaments.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" class="py-lg px-md text-center font-body text-body-sm text-text-secondary">Henüz turnuva yok. Sağ üstten "+ Yeni Turnuva" oluşturun.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = tournaments.map(function (t) {
+            const isSelected = selectedTournament && t.turnuvaId === selectedTournament.turnuvaId;
+            const st = ZugApi.formatTournamentStatus(t.durum);
+            const rowCls = isSelected ? 'bg-row-tint' : 'hover:bg-row-tint transition-colors';
+            const actionLabel = isSelected ? 'Seçili' : 'Seç';
+            const actionCls = isSelected ? 'font-label text-label-md text-gold-accent' : 'font-body text-body-sm text-text-secondary hover:text-text-primary';
+
+            return '<tr class="' + rowCls + '">' +
+                '<td class="py-md px-md"><span class="font-title text-title-md text-text-primary">' + ZugApi.escapeHtml(t.turnuvaAdi) + '</span></td>' +
+                '<td class="py-md px-md"><span class="font-body text-body-sm text-text-secondary">' + ZugApi.escapeHtml(ZugApi.formatTournamentType(t.turnuvaTipi)) + '</span></td>' +
+                '<td class="py-md px-md"><span class="font-mono text-mono-sm text-text-secondary tabular-nums">' + t.aktifKatilimciSayisi + ' / ' + t.katilimciSayisi + '</span></td>' +
+                '<td class="py-md px-md"><span class="font-mono text-mono-sm text-text-primary tabular-nums">' + t.mevcutTurNo + ' / ' + t.toplamTurSayisi + '</span></td>' +
+                '<td class="py-md px-md"><span class="font-label text-label-md ' + st.cls + '">' + ZugApi.escapeHtml(st.label) + '</span></td>' +
+                '<td class="py-md px-md text-right"><button type="button" data-select-tournament="' + t.turnuvaId + '" class="select-tournament-btn ' + actionCls + '">' + actionLabel + '</button></td>' +
+                '</tr>';
+        }).join('');
+
+        tbody.querySelectorAll('.select-tournament-btn').forEach(function (btn) {
+            btn.addEventListener('click', async function () {
+                const id = Number(btn.getAttribute('data-select-tournament'));
+                ZugApi.setSelectedTournamentId(id);
+                await refreshAll();
+            });
+        });
+    }
+
+    function buildZoneCardHtml(z) {
+        const boardsHtml = (z.masalar || []).map(function (b) {
+            let cls;
+            if (b.durum === 'DOLU') {
+                cls = 'border-gold-accent bg-row-tint text-gold-accent';
+            } else if (b.durum === 'BAKIMDA') {
+                cls = 'border-amber-pending/60 bg-canvas text-amber-pending';
+            } else {
+                cls = 'border-border-hairline bg-header-surface text-text-secondary';
+            }
+            return '<span title="' + ZugApi.escapeHtml(z.bolgeAdi + ' Masa ' + b.masaNo + ' — ' + b.durum) + '" class="py-xs text-center rounded border font-mono text-mono-sm tabular-nums ' + cls + '">' + b.masaNo + '</span>';
+        }).join('');
+
+        return '<div class="flex flex-col gap-sm">' +
+            '  <div class="flex items-center justify-between gap-sm">' +
+            '    <span class="font-title text-title-md text-text-primary">' + ZugApi.escapeHtml(z.bolgeAdi) + ' (' + z.toplamMasa + ' Masa)</span>' +
+            '    <span class="font-mono text-mono-sm text-text-secondary tabular-nums">' + z.doluMasa + '/' + z.toplamMasa + ' Dolu</span>' +
+            '  </div>' +
+            (z.masalar && z.masalar.length > 0
+                ? '  <div class="grid grid-cols-5 gap-xs">' + boardsHtml + '</div>'
+                : '  <p class="font-body text-body-sm text-text-secondary">Henüz masa eklenmedi.</p>') +
+            '</div>';
+    }
+
+    function renderZones() {
+        const mapEl = document.getElementById('zones-map-container');
+        const fullEl = document.getElementById('zones-full-container');
+        const legendEl = document.getElementById('zones-legend');
+        const boardZoneSelect = document.getElementById('select-board-zone');
+
+        if (zones.length === 0) {
+            mapEl.innerHTML = '<p class="font-body text-body-sm text-text-secondary">Henüz salon bölgesi eklenmedi.</p>';
+            fullEl.innerHTML = '<p class="font-body text-body-sm text-text-secondary">Henüz salon bölgesi eklenmedi.</p>';
+            legendEl.innerHTML = '';
+            boardZoneSelect.innerHTML = '<option value="">Önce bölge oluşturun</option>';
+            return;
+        }
+
+        const totalDolu = zones.reduce(function (s, z) { return s + z.doluMasa; }, 0);
+        const totalMusait = zones.reduce(function (s, z) { return s + z.musaitMasa; }, 0);
+        const totalBakim = zones.reduce(function (s, z) { return s + z.bakimdaMasa; }, 0);
+
+        mapEl.innerHTML = zones.map(buildZoneCardHtml).join('');
+        fullEl.innerHTML = zones.map(function (z) {
+            return '<div class="bg-header-surface border border-border-hairline rounded p-lg flex flex-col gap-md">' +
+                buildZoneCardHtml(z) +
+                (z.aciklama ? '<p class="font-body text-body-sm text-text-secondary">' + ZugApi.escapeHtml(z.aciklama) + '</p>' : '') +
+                '</div>';
+        }).join('');
+
+        legendEl.innerHTML =
+            '<div class="flex items-center gap-xs"><span class="inline-block w-2.5 h-2.5 rounded-sm border border-gold-accent bg-row-tint"></span><span class="font-body text-body-sm text-text-secondary">Dolu (' + totalDolu + ')</span></div>' +
+            '<div class="flex items-center gap-xs"><span class="inline-block w-2.5 h-2.5 rounded-sm border border-border-hairline bg-header-surface"></span><span class="font-body text-body-sm text-text-secondary">Müsait (' + totalMusait + ')</span></div>' +
+            (totalBakim > 0 ? '<div class="flex items-center gap-xs"><span class="inline-block w-2.5 h-2.5 rounded-sm border border-amber-pending bg-canvas"></span><span class="font-body text-body-sm text-text-secondary">Bakımda (' + totalBakim + ')</span></div>' : '');
+
+        boardZoneSelect.innerHTML = zones.map(function (z) {
+            return '<option value="' + z.bolgeId + '">' + ZugApi.escapeHtml(z.bolgeAdi) + ' (' + z.toplamMasa + ' masa)</option>';
+        }).join('');
+    }
+
+    function renderParticipants() {
+        const titleEl = document.getElementById('participants-tournament-name');
+        const tbody = document.getElementById('participants-tbody');
+        const select = document.getElementById('participant-user-select');
+
+        titleEl.textContent = selectedTournament ? selectedTournament.turnuvaAdi : 'Turnuva seçilmedi';
+
+        const enrolledIds = new Set(selectedParticipants.map(function (p) { return p.kullaniciId; }));
+        const availablePlayers = allUsers.filter(function (u) {
+            return u.rol === 'OYUNCU' && !enrolledIds.has(u.kullaniciId);
+        });
+
+        select.innerHTML = '<option value="">Oyuncu seçin (' + availablePlayers.length + ' uygun)...</option>' +
+            availablePlayers.map(function (u) {
+                return '<option value="' + u.kullaniciId + '">' + ZugApi.escapeHtml(u.adSoyad) + ' (' + u.eloPuani + ')</option>';
+            }).join('');
+
+        if (selectedParticipants.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" class="py-lg px-md text-center font-body text-body-sm text-text-secondary">Bu turnuvada henüz katılımcı yok.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = selectedParticipants.map(function (p) {
+            const statusHtml = p.aktif
+                ? '<span class="font-label text-label-md text-olive-live">Aktif</span>'
+                : '<span class="font-label text-label-md text-amber-pending">Çekildi</span>';
+            const toggleText = p.aktif ? 'Çekildi İşaretle' : 'Yeniden Aktifleştir';
+            return '<tr class="hover:bg-row-tint transition-colors">' +
+                '<td class="py-sm px-md font-title text-title-md text-text-primary">' + ZugApi.escapeHtml(p.adSoyad) + '</td>' +
+                '<td class="py-sm px-md font-mono text-mono-sm text-text-secondary">' + ZugApi.escapeHtml(p.kullaniciAdi) + '</td>' +
+                '<td class="py-sm px-md text-right font-mono text-mono-sm text-text-primary tabular-nums">' + ZugApi.escapeHtml(p.baslangicElo) + '</td>' +
+                '<td class="py-sm px-md text-right font-mono text-mono-sm text-text-secondary tabular-nums">' + ZugApi.escapeHtml(p.guncelElo) + '</td>' +
+                '<td class="py-sm px-md text-center">' + statusHtml + '</td>' +
+                '<td class="py-sm px-md text-right"><button type="button" data-toggle-uid="' + p.kullaniciId + '" data-next-aktif="' + (!p.aktif) + '" class="toggle-participant-btn font-body text-body-sm text-gold-accent hover:underline">' + toggleText + '</button></td>' +
+                '</tr>';
+        }).join('');
+
+        tbody.querySelectorAll('.toggle-participant-btn').forEach(function (btn) {
+            btn.addEventListener('click', async function () {
+                const uid = Number(btn.getAttribute('data-toggle-uid'));
+                const nextAktif = btn.getAttribute('data-next-aktif') === 'true';
+                try {
+                    await ZugApi.api.tournaments.updatePlayerStatus(selectedTournament.turnuvaId, uid, nextAktif);
+                    ZugApi.showToast(nextAktif ? 'Oyuncu yeniden aktifleştirildi.' : 'Oyuncu çekildi olarak işaretlendi.', 'success');
+                    await refreshAll();
+                } catch (err) {
+                    ZugApi.showApiError(err);
+                }
+            });
+        });
+    }
+
+    function renderPlayersDirectory() {
+        const roleFilter = document.getElementById('players-role-filter').value;
+        const tbody = document.getElementById('players-tbody');
+        const list = roleFilter ? allUsers.filter(function (u) { return u.rol === roleFilter; }) : allUsers;
+
+        if (list.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" class="py-lg px-md text-center font-body text-body-sm text-text-secondary">Kullanıcı bulunamadı.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = list.map(function (u) {
+            const roleBadge = u.rol === 'BAS_HAKEM'
+                ? '<span class="px-sm py-0.5 rounded border border-gold-accent text-gold-accent font-label text-label-sm">BAS_HAKEM</span>'
+                : '<span class="px-sm py-0.5 rounded border border-border-strip text-text-secondary font-label text-label-sm">OYUNCU</span>';
+            return '<tr class="hover:bg-row-tint transition-colors">' +
+                '<td class="py-sm px-md font-mono text-mono-sm text-text-secondary tabular-nums">#' + u.kullaniciId + '</td>' +
+                '<td class="py-sm px-md font-title text-title-md text-text-primary">' + ZugApi.escapeHtml(u.adSoyad) + '</td>' +
+                '<td class="py-sm px-md font-mono text-mono-sm text-text-secondary">' + ZugApi.escapeHtml(u.kullaniciAdi) + '</td>' +
+                '<td class="py-sm px-md">' + roleBadge + '</td>' +
+                '<td class="py-sm px-md text-right font-mono text-mono-sm text-text-primary tabular-nums">' + u.eloPuani + '</td>' +
+                '</tr>';
+        }).join('');
+    }
+
+    async function refreshAll() {
+        ZugApi.bindHeaderAuth('sidebar-user-label', 'sidebar-auth-action', function () { refreshAll(); });
+        try {
+            const base = await Promise.all([
+                ZugApi.api.tournaments.list(),
+                ZugApi.api.zones.list(),
+                ZugApi.api.players.list()
+            ]);
+            tournaments = base[0] || [];
+            zones = base[1] || [];
+            allUsers = base[2] || [];
+
+            const savedId = ZugApi.getSelectedTournamentId();
+            selectedTournament = tournaments.find(function (t) { return t.turnuvaId === savedId; })
+                || tournaments.find(function (t) { return t.durum === 'DEVAM'; })
+                || tournaments[0]
+                || null;
+
+            if (selectedTournament) {
+                ZugApi.setSelectedTournamentId(selectedTournament.turnuvaId);
+                const detailRes = await Promise.all([
+                    ZugApi.api.tournaments.get(selectedTournament.turnuvaId),
+                    ZugApi.api.tournaments.listRounds(selectedTournament.turnuvaId),
+                    ZugApi.api.tournaments.listPlayers(selectedTournament.turnuvaId),
+                    ZugApi.api.tournaments.getPendingMatches(selectedTournament.turnuvaId)
+                ]);
+                selectedDetail = detailRes[0];
+                selectedRounds = detailRes[1] || [];
+                selectedParticipants = detailRes[2] || [];
+                pendingMatches = detailRes[3] || [];
+            } else {
+                selectedDetail = null;
+                selectedRounds = [];
+                selectedParticipants = [];
+                pendingMatches = [];
+            }
+
+            renderKpis();
+            renderPrimaryActionBtn();
+            renderActiveTournamentCard();
+            renderTournamentsTable();
+            renderZones();
+            renderParticipants();
+            renderPlayersDirectory();
+        } catch (err) {
+            ZugApi.showApiError(err, 'Yönetim verileri yüklenemedi');
+        }
+    }
+
+    // Event bindings
+    document.getElementById('btn-open-new-tournament').onclick = function () { openModal('modal-new-tournament'); };
+    document.getElementById('btn-open-zone-modal').onclick = function () { openModal('modal-zone-board'); };
+    document.getElementById('btn-open-zone-modal-2').onclick = function () { openModal('modal-zone-board'); };
+    document.getElementById('players-role-filter').addEventListener('change', renderPlayersDirectory);
+
+    document.getElementById('active-tournament-status-select').addEventListener('change', async function (e) {
+        if (!selectedTournament) return;
+        try {
+            await ZugApi.api.tournaments.updateStatus(selectedTournament.turnuvaId, e.target.value);
+            ZugApi.showToast('Turnuva durumu güncellendi: ' + e.target.value, 'success');
+            await refreshAll();
+        } catch (err) {
+            ZugApi.showApiError(err);
+            e.target.value = selectedTournament.durum;
+        }
+    });
+
+    document.getElementById('form-new-tournament').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        try {
+            const created = await ZugApi.api.tournaments.create({
+                turnuvaAdi: document.getElementById('input-tournament-name').value.trim(),
+                turnuvaTipi: document.getElementById('input-tournament-type').value,
+                toplamTurSayisi: Number(document.getElementById('input-tournament-rounds').value)
+            });
+            ZugApi.setSelectedTournamentId(created.turnuvaId);
+            closeModal('modal-new-tournament');
+            e.target.reset();
+            ZugApi.showToast('Yeni turnuva oluşturuldu: ' + created.turnuvaAdi, 'success');
+            await refreshAll();
+        } catch (err) {
+            ZugApi.showApiError(err, 'Turnuva oluşturulamadı');
+        }
+    });
+
+    document.getElementById('form-new-zone').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        try {
+            const created = await ZugApi.api.zones.create({
+                bolgeAdi: document.getElementById('input-zone-name').value.trim(),
+                aciklama: document.getElementById('input-zone-desc').value.trim() || null,
+                masaSayisi: Number(document.getElementById('input-zone-board-count').value || 0)
+            });
+            closeModal('modal-zone-board');
+            e.target.reset();
+            ZugApi.showToast(created.bolgeAdi + ' oluşturuldu (' + created.toplamMasa + ' masa).', 'success');
+            await refreshAll();
+        } catch (err) {
+            ZugApi.showApiError(err, 'Bölge oluşturulamadı');
+        }
+    });
+
+    document.getElementById('form-add-board').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const bolgeId = Number(document.getElementById('select-board-zone').value);
+        const masaNoRaw = document.getElementById('input-board-no').value.trim();
+        try {
+            const created = await ZugApi.api.zones.addBoard(bolgeId, {
+                masaNo: masaNoRaw ? Number(masaNoRaw) : null,
+                durum: 'MUSAIT'
+            });
+            closeModal('modal-zone-board');
+            document.getElementById('input-board-no').value = '';
+            ZugApi.showToast(created.bolgeAdi + ' · Masa ' + created.masaNo + ' eklendi.', 'success');
+            await refreshAll();
+        } catch (err) {
+            ZugApi.showApiError(err, 'Masa eklenemedi');
+        }
+    });
+
+    document.getElementById('add-participant-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (!selectedTournament) {
+            ZugApi.showToast('Önce bir turnuva seçin.', 'error');
+            return;
+        }
+        const kullaniciId = Number(document.getElementById('participant-user-select').value);
+        const seedEloRaw = document.getElementById('participant-seed-elo').value.trim();
+        try {
+            await ZugApi.api.tournaments.addPlayer(selectedTournament.turnuvaId, {
+                kullaniciId: kullaniciId,
+                baslangicElo: seedEloRaw ? Number(seedEloRaw) : null
+            });
+            document.getElementById('participant-seed-elo').value = '';
+            ZugApi.showToast('Oyuncu turnuvaya eklendi.', 'success');
+            await refreshAll();
+        } catch (err) {
+            ZugApi.showApiError(err, 'Katılımcı eklenemedi');
+        }
+    });
+
+    document.getElementById('create-player-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        try {
+            const created = await ZugApi.api.players.create({
+                kullaniciAdi: document.getElementById('new-player-username').value.trim(),
+                adSoyad: document.getElementById('new-player-fullname').value.trim(),
+                sifre: document.getElementById('new-player-password').value,
+                rol: document.getElementById('new-player-role').value,
+                eloPuani: Number(document.getElementById('new-player-elo').value || 1200)
+            });
+            e.target.reset();
+            document.getElementById('new-player-password').value = '1234';
+            document.getElementById('new-player-elo').value = '1500';
+            ZugApi.showToast('Kullanıcı eklendi: ' + created.adSoyad, 'success');
+            await refreshAll();
+        } catch (err) {
+            ZugApi.showApiError(err, 'Kullanıcı eklenemedi');
+        }
+    });
+
+    refreshAll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puan Tablosu — ZUG</title>
+    <link rel="icon" type="image/svg+xml" href="assets/zug-icon.svg">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#161512',
+        'header-surface': '#1B1A17',
+        'elevated-surface': '#21201D',
+        'strip-surface': '#262420',
+        'row-tint': '#292722',
+        'border-hairline': '#2E2D29',
+        'border-strip': '#38352F',
+        'text-primary': '#ECEAE4',
+        'text-secondary': '#9B978E',
+        'gold-accent': '#C8A252',
+        'olive-live': '#7FA650',
+        'amber-pending': '#D49B42',
+        'dark-primary': '#C8A252',
+        'dark-on-primary': '#161512',
+      },
+      borderRadius: { 'none': '0px', 'sm': '2px', 'DEFAULT': '4px' },
+      spacing: { 'xs': '4px', 'sm': '8px', 'md': '12px', 'lg': '16px', 'xl': '24px', '2xl': '32px' },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: { 'state-change': '120ms' },
+      transitionTimingFunction: { 'state-change': 'ease-out' },
+    },
+  },
+};
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <style>
+        .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+        .chessboard-watermark {
+          background-image: conic-gradient(
+            rgba(236, 234, 228, 0.035) 90deg,
+            transparent 90deg 180deg,
+            rgba(236, 234, 228, 0.035) 180deg 270deg,
+            transparent 270deg
+          );
+          background-size: 160px 160px;
+          background-position: top center;
+          -webkit-mask-image: radial-gradient(ellipse 115% 75% at 50% 0%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0) 85%);
+          mask-image: radial-gradient(ellipse 115% 75% at 50% 0%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0) 85%);
+        }
+    </style>
+</head>
+<body class="bg-canvas text-text-primary font-body antialiased">
+
+<div class="relative min-h-screen flex flex-col">
+    <div aria-hidden="true" class="chessboard-watermark pointer-events-none absolute inset-0 z-0"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-20 bg-header-surface border-b border-border-hairline">
+        <div class="max-w-6xl mx-auto px-xl py-md flex items-center justify-between gap-lg">
+            <a href="index.html" class="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-accent rounded">
+                <img src="assets/zug-logo.svg" alt="ZUG" class="h-7 w-auto">
+            </a>
+
+            <div class="relative hidden md:flex items-center">
+                <button id="tournament-dropdown-btn" type="button" aria-haspopup="listbox" aria-expanded="false" class="inline-flex items-center gap-md px-md py-xs rounded border border-transparent hover:border-border-hairline hover:bg-elevated-surface transition-colors">
+                    <span id="selected-tournament-label" class="font-label text-label-lg text-text-primary">Turnuvalar yükleniyor...</span>
+                    <span id="selected-tournament-status" class="font-label text-label-sm uppercase tracking-wider text-olive-live shrink-0"></span>
+                    <span class="material-symbols-outlined text-title-md text-text-secondary" aria-hidden="true">expand_more</span>
+                </button>
+                <div id="tournament-dropdown-menu" role="listbox" aria-label="Turnuva seçimi" hidden class="absolute left-0 top-full mt-xs w-full min-w-max bg-elevated-surface border border-border-hairline rounded py-xs z-30 shadow-lg"></div>
+            </div>
+
+            <div class="flex items-center gap-lg shrink-0">
+                <a href="hakem.html" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors">Hakem</a>
+                <a href="admin.html" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors">Yönetim</a>
+                <span class="h-3.5 w-px bg-border-hairline" aria-hidden="true"></span>
+                <span id="header-user-label" class="font-body text-body-md text-text-primary tabular-nums">Misafir</span>
+                <a id="header-auth-action" href="login.html" class="font-body text-body-sm text-text-secondary hover:text-text-primary transition-colors">Giriş</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-xl py-xl flex flex-col gap-xl">
+
+        <!-- Logged-in Player Strip -->
+        <section aria-label="Sıradaki maçın">
+            <div id="player-next-match-strip" class="bg-strip-surface border border-border-strip rounded px-lg py-md flex flex-wrap items-center justify-between gap-lg" style="border-left: 3px solid #C8A252;">
+                <span class="font-body text-body-sm text-text-secondary">Veriler yükleniyor...</span>
+            </div>
+        </section>
+
+        <!-- Tabs & Standings Table -->
+        <section aria-label="Puan tablosu" class="flex flex-col gap-lg">
+            <div class="w-full">
+                <div class="flex flex-wrap items-center justify-between gap-lg border-b border-border-hairline pb-0">
+                    <nav aria-label="Turnuva görünümleri" class="flex items-center gap-xl">
+                        <a href="index.html" class="relative pb-md pt-xs font-label text-label-lg text-text-secondary hover:text-text-primary border-b-2 border-transparent transition-colors">Canlı Eşleştirmeler</a>
+                        <a href="puan-tablosu.html" aria-current="page" class="relative pb-md pt-xs font-label text-label-lg text-text-primary border-b-2 border-gold-accent">Puan Tablosu</a>
+                        <a href="eleme-agaci.html" class="relative pb-md pt-xs font-label text-label-lg text-text-secondary hover:text-text-primary border-b-2 border-transparent transition-colors">Eleme Ağacı</a>
+                    </nav>
+
+                    <form role="search" onsubmit="return false;" class="relative flex items-center w-64 mb-sm">
+                        <span class="material-symbols-outlined text-title-md text-text-secondary absolute left-sm pointer-events-none" aria-hidden="true">search</span>
+                        <input id="standings-search" type="search" aria-label="Oyuncu ara" placeholder="Oyuncu ara..." class="w-full pl-2xl pr-md py-xs rounded border border-border-hairline bg-elevated-surface text-text-primary placeholder:text-text-secondary font-body text-body-sm focus:outline-none focus:border-gold-accent focus:ring-0 transition-colors">
+                    </form>
+                </div>
+
+                <!-- Standings Table -->
+                <div class="pt-lg">
+                    <div class="w-full bg-elevated-surface border border-border-hairline rounded overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-header-surface border-b border-border-hairline">
+                            <tr>
+                                <th scope="col" class="py-sm px-lg font-label text-label-sm uppercase tracking-wider text-text-secondary w-16">SIRA</th>
+                                <th scope="col" class="py-sm px-lg font-label text-label-sm uppercase tracking-wider text-text-secondary">OYUNCU</th>
+                                <th scope="col" class="py-sm px-lg font-label text-label-sm uppercase tracking-wider text-text-secondary text-center">O</th>
+                                <th scope="col" class="py-sm px-lg font-label text-label-sm uppercase tracking-wider text-text-secondary text-center">G / B / M</th>
+                                <th scope="col" class="py-sm px-lg font-label text-label-sm uppercase tracking-wider text-text-secondary text-center">B / S</th>
+                                <th scope="col" class="py-sm px-lg font-label text-label-sm uppercase tracking-wider text-text-secondary text-right">BUCHHOLZ</th>
+                                <th scope="col" class="py-sm px-lg font-label text-label-sm uppercase tracking-wider text-text-secondary text-right">PUAN</th>
+                            </tr>
+                            </thead>
+                            <tbody id="standings-tbody" class="divide-y divide-border-hairline">
+                            <tr>
+                                <td colspan="7" class="py-xl px-lg text-center font-body text-body-sm text-text-secondary">Puan tablosu yükleniyor...</td>
+                            </tr>
+                            </tbody>
+                        </table>
+
+                        <div id="standings-empty" hidden class="py-xl px-lg text-center">
+                            <p id="standings-empty-text" class="font-body text-body-sm text-text-secondary">Aramanızla eşleşen oyuncu bulunamadı.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="js/api.js"></script>
+<script>
+(function () {
+    'use strict';
+
+    let currentTournament = null;
+    let standingsData = [];
+    let latestRoundNo = 0;
+    let latestRoundMatches = [];
+
+    const tbody = document.getElementById('standings-tbody');
+    const searchInput = document.getElementById('standings-search');
+    const emptyState = document.getElementById('standings-empty');
+    const emptyText = document.getElementById('standings-empty-text');
+
+    function renderStandings() {
+        const user = ZugApi.getCurrentUser();
+        const q = (searchInput.value || '').trim().toLowerCase();
+
+        const filtered = standingsData.filter(function (row) {
+            if (!q) return true;
+            return (row.adSoyad + ' ' + row.kullaniciAdi).toLowerCase().indexOf(q) !== -1;
+        });
+
+        if (filtered.length === 0) {
+            tbody.innerHTML = '';
+            emptyText.textContent = standingsData.length === 0
+                ? 'Bu turnuvada henüz katılımcı bulunmuyor.'
+                : 'Aramanızla eşleşen oyuncu bulunamadı.';
+            emptyState.removeAttribute('hidden');
+            return;
+        }
+
+        emptyState.setAttribute('hidden', '');
+        tbody.innerHTML = filtered.map(function (row) {
+            const isMe = user && row.kullaniciId === user.kullaniciId;
+            const rowClass = isMe
+                ? 'bg-row-tint transition-colors'
+                : 'hover:bg-row-tint transition-colors duration-state-change ease-state-change';
+            const rowStyle = isMe ? ' style="border-left: 3px solid #C8A252;"' : '';
+            const rankCls = (row.sira === 1 || isMe) ? 'text-gold-accent' : 'text-text-secondary';
+            const scoreCls = isMe ? 'text-gold-accent' : 'text-text-primary';
+
+            const tags = [];
+            if (row.baySayisi > 0) {
+                tags.push('<span class="px-xs py-0.5 rounded border border-border-strip font-label text-label-sm text-gold-accent">BAY×' + row.baySayisi + '</span>');
+            }
+            if (!row.aktif) {
+                tags.push('<span class="px-xs py-0.5 rounded border border-border-hairline font-label text-label-sm text-text-secondary">Çekildi</span>');
+            }
+
+            return '<tr class="' + rowClass + '"' + rowStyle + '>' +
+                '<td class="py-md px-lg"><span class="font-mono text-mono-md ' + rankCls + ' tabular-nums">' + row.sira + '</span></td>' +
+                '<td class="py-md px-lg"><div class="flex flex-wrap items-baseline gap-sm">' +
+                '  <span class="font-title text-title-md text-text-primary">' + ZugApi.escapeHtml(row.adSoyad) + '</span>' +
+                '  <span class="font-mono text-mono-sm text-text-secondary tabular-nums">' + ZugApi.escapeHtml(row.baslangicElo) + '</span>' +
+                tags.join(' ') +
+                '</div></td>' +
+                '<td class="py-md px-lg text-center"><span class="font-mono text-mono-sm text-text-secondary tabular-nums">' + row.oynananMac + '</span></td>' +
+                '<td class="py-md px-lg text-center"><span class="font-mono text-mono-sm text-text-secondary tabular-nums">' + row.galibiyet + ' / ' + row.beraberlik + ' / ' + row.maglubiyet + '</span></td>' +
+                '<td class="py-md px-lg text-center"><span class="font-mono text-mono-sm text-text-secondary tabular-nums">' + row.beyazSayisi + ' / ' + row.siyahSayisi + '</span></td>' +
+                '<td class="py-md px-lg text-right"><span class="font-mono text-mono-sm text-text-secondary tabular-nums">' + Number(row.buchholz).toFixed(1) + '</span></td>' +
+                '<td class="py-md px-lg text-right"><span class="font-mono text-mono-md ' + scoreCls + ' tabular-nums">' + Number(row.puan).toFixed(1) + '</span></td>' +
+                '</tr>';
+        }).join('');
+    }
+
+    async function loadTournamentData(tournament) {
+        currentTournament = tournament;
+        if (!tournament) {
+            standingsData = [];
+            latestRoundNo = 0;
+            latestRoundMatches = [];
+            renderStandings();
+            ZugApi.renderPlayerStrip('player-next-match-strip', ZugApi.getCurrentUser(), null, 0, [], onAuthChange);
+            return;
+        }
+
+        try {
+            const results = await Promise.all([
+                ZugApi.api.tournaments.getStandings(tournament.turnuvaId),
+                ZugApi.api.tournaments.listRounds(tournament.turnuvaId)
+            ]);
+            standingsData = results[0] || [];
+            const rounds = results[1] || [];
+            latestRoundNo = 0;
+            latestRoundMatches = [];
+
+            if (rounds.length > 0) {
+                const active = rounds.find(function (r) { return r.durum === 'OYNANIYOR'; }) || rounds[rounds.length - 1];
+                latestRoundNo = active.turNo;
+                latestRoundMatches = await ZugApi.api.tournaments.getRoundMatches(tournament.turnuvaId, latestRoundNo);
+            }
+
+            renderStandings();
+            ZugApi.renderPlayerStrip('player-next-match-strip', ZugApi.getCurrentUser(), currentTournament, latestRoundNo, latestRoundMatches, onAuthChange);
+        } catch (err) {
+            ZugApi.showApiError(err, 'Puan tablosu yüklenemedi');
+        }
+    }
+
+    async function refreshAll() {
+        ZugApi.bindHeaderAuth('header-user-label', 'header-auth-action', onAuthChange);
+        try {
+            const tournaments = await ZugApi.api.tournaments.list();
+            function onSelectTournament(chosen) {
+                ZugApi.setupTournamentDropdown(tournaments, chosen.turnuvaId, onSelectTournament);
+                loadTournamentData(chosen);
+            }
+            const active = ZugApi.setupTournamentDropdown(tournaments, ZugApi.getSelectedTournamentId(), onSelectTournament);
+            await loadTournamentData(active);
+        } catch (err) {
+            ZugApi.showApiError(err, 'Turnuvalar yüklenemedi');
+        }
+    }
+
+    function onAuthChange() {
+        ZugApi.bindHeaderAuth('header-user-label', 'header-auth-action', onAuthChange);
+        renderStandings();
+        ZugApi.renderPlayerStrip('player-next-match-strip', ZugApi.getCurrentUser(), currentTournament, latestRoundNo, latestRoundMatches, onAuthChange);
+    }
+
+    searchInput.addEventListener('input', renderStandings);
+    refreshAll();
+})();
+</script>
+</body>
+</html>
